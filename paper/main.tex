@@ -49,7 +49,7 @@
 \author{Lluis Eriksson}
 \address{Independent Researcher}
 \email{editor@airr.science}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Reproducible verification suite, exhaustive Graph Atlas tests, 50-digit tables, and figures archived at \url{https://github.com/lluiseriksson/kirchhoff-vorticity-markov} (release tag \texttt{v1.0.0}).}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Reproducible verification suite, exhaustive Graph Atlas tests, 50-digit tables, and figures archived at \url{https://github.com/lluiseriksson/kirchhoff-vorticity-markov} (release tag \texttt{v1.0.1}).}
 
 \subjclass[2020]{Primary 60J27, 05C50; Secondary 05C70, 15A03, 60J22}
 \keywords{non-reversible Markov chains, asymptotic variance, vorticity, Kirchhoff circulation, factor-critical graphs, odd ear decomposition, Tutte rank, block-cut tree}
@@ -453,18 +453,18 @@ which drops from $V^*(L)=\frac{1}{1-\cos(2\pi/n)}\sim\frac{n^2}{2\pi^2}$ at $\ga
 \;=\; \frac{n}{2\gamma}\,\frac{1+r^n}{1-r^n} \;-\; \frac{1}{2\gamma^2},
 \end{equation}
 which interpolates smoothly between $\Tr_{L_0^2(\pi)}(\Sigma(L))=\frac{n^2-1}{6}$ as $\gamma\to 0^+$ and $\Tr_{L_0^2(\pi)}(\Sigma(Q_1))=\frac{n-1}{2}$ as $\gamma\to 1^-$ (an asymptotic reduction factor of $\frac{n+1}{3}$).
-\item[(c)] \emph{Kirchhoff bottleneck choking on $C_n(\delta)$.} If a single edge $\{0,n-1\}$ of $C_n$ has reduced rate $\delta\in(0,1]$ while the remaining $n-1$ edges have rate $1$, then Kirchhoff's law $J\bOne=0$ forces $|J_{ij}|\le\delta/n$ on \emph{every} edge simultaneously. Consequently, $\max_{Q\in\cM(L,\pi)}(V^*(L)-V^*(Q))=O(\delta^2)$ as $\delta\to 0^+$, whereas breaking translational symmetry causes $[L,D_\pi^{-1}J]\neq 0$ and produces strictly positive spectral-gap enhancement $\gamma_{\mathrm{spec}}(Q_\delta)>\gamma_{\mathrm{spec}}(L)$ for intermediate $\delta\in(0,1)$.
+\item[(c)] \emph{Kirchhoff bottleneck choking and spectral-gap enhancement on $C_n(\delta)$.} If a single edge $\{0,n-1\}$ of $C_n$ ($n\ge 4$) has reduced rate $\delta\in(0,1)$ while the remaining $n-1$ edges have rate $1$, then Kirchhoff's law $J\bOne=0$ forces $|J_{ij}|\le\delta/n$ on \emph{every} edge simultaneously, so $\max_{Q\in\cM(L,\pi)}(V^*(L)-V^*(Q))=O(\delta^2)$ as $\delta\to 0^+$. Conversely, for every fixed $\delta\in(0,1)$ the Fiedler eigenvalue $\lambda_2(-L)$ is simple with eigenvector $v_2\notin\ker(\Omega_0)$, so small vorticity $\gamma\neq 0$ produces strictly positive second-order spectral-gap enhancement $\left.\frac{d^2}{d\gamma^2}\right|_{\gamma=0}\gamma_{\mathrm{spec}}(L+\gamma D_\pi^{-1}J_{\mathrm{cyc}}) = 2\sum_{k=3}^n \frac{(v_k^\top\Omega_0 v_2)^2}{\lambda_k(-L)-\lambda_2(-L)} > 0$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \emph{Proof of (a).} The operators $-L$ and $D_\pi^{-1}J_{\mathrm{cyc}}$ are circulant matrices simultaneously diagonalized by the discrete Fourier modes $e_k(j)=e^{2\pi i jk/n}$ ($k=0,1,\dots,n-1$), with eigenvalues $\mu_k(\gamma)=2(1-\cos\theta_k)+2i\gamma\sin\theta_k$ ($\theta_k=2\pi k/n$). Hence $\operatorname{Re}\mu_k(\gamma)=2(1-\cos\theta_k)$ is independent of $\gamma$, giving $\gamma_{\mathrm{spec}}(Q_\gamma)=2(1-\cos\frac{2\pi}{n})$. For $k\ge 1$, the eigenvalue of $\Sigma(Q_\gamma)=2\Sym((-Q_\gamma)^{-1})$ is
-\[
+\begin{align*}
 2\operatorname{Re}\frac{1}{\mu_k(\gamma)}
-\;=\; \frac{4(1-\cos\theta_k)}{4(1-\cos\theta_k)^2 + 4\gamma^2\sin^2\theta_k}
-\;=\; \frac{1}{(1-\cos\theta_k)+\gamma^2(1+\cos\theta_k)}
+&= \frac{4(1-\cos\theta_k)}{4(1-\cos\theta_k)^2 + 4\gamma^2\sin^2\theta_k} \\
+&= \frac{1}{(1-\cos\theta_k)+\gamma^2(1+\cos\theta_k)}
 \;=\; \frac{1}{1+\gamma^2-(1-\gamma^2)\cos\theta_k},
-\]
+\end{align*}
 whose maximum over $k=1,\dots,n-1$ is attained at $k=1$ (since $1-\gamma^2\ge 0$), yielding~\eqref{eq:cycle-vstar}.
 
 \emph{Proof of (b).} Fix $\gamma\in(0,1)$ and $r=\frac{1-\gamma}{1+\gamma}\in(0,1)$. Observe that for every $\theta\in\R$,
@@ -486,13 +486,13 @@ Logarithmic differentiation of $z^n-1=\prod_{k=0}^{n-1}(z-e^{2\pi i k/n})$ at $z
 \]
 Multiplying by $\frac{1}{2\gamma}$ and subtracting the $k=0$ summand $\frac{1}{1+\gamma^2-(1-\gamma^2)}=\frac{1}{2\gamma^2}$ yields~\eqref{eq:chebyshev-trace}. Taking $\gamma\to 1^-$ ($r\to 0^+$) gives $\frac{n-1}{2}$; expanding $r=e^{-2\gamma-\frac{2}{3}\gamma^3+O(\gamma^5)}$ as $\gamma\to 0^+$ recovers $\frac{n^2-1}{6}$.
 
-\emph{Proof of (c).} On $C_n(\delta)$, $\dim\cZ_1(C_n)=1$, so every $J\in\cZ_1(C_n)$ assigns the same flux $\gamma/n$ to every directed edge, and $|J_{0,n-1}|\le w_{0,n-1}=\delta/n$ forces $|\gamma|\le\delta$. By Theorem~\ref{thm:schur-shorted}(a), $\Sigma(Q_\gamma)=2(S+\gamma^2\Omega_0^\top S^{-1}\Omega_0)^{-1}$ depends smoothly on $\gamma^2\le\delta^2$ (since $S=S(\delta)$ has uniformly positive Fiedler eigenvalue $\lambda_2(S(\delta))\ge \lambda_2(S_{\mathrm{path}})>0$ bounded away from $0$ as $\delta\to 0^+$ because the path $P_n$ remains connected), so $V^*(L)-V^*(Q_\gamma)=O(\delta^2)$.
+\emph{Proof of (c).} On $C_n(\delta)$ ($n\ge 4$, $\delta\in(0,1)$), $\dim\cZ_1(C_n)=1$, so every $J\in\cZ_1(C_n)$ assigns the same flux $\gamma/n$ to every directed edge, and $|J_{0,n-1}|\le w_{0,n-1}=\delta/n$ forces $|\gamma|\le\delta$. By Theorem~\ref{thm:schur-shorted}(a), $\Sigma(Q_\gamma)=2(S+\gamma^2\Omega_0^\top S^{-1}\Omega_0)^{-1}$ depends smoothly on $\gamma^2\le\delta^2$ with $\lambda_2(S(\delta))\ge \lambda_2(S_{\mathrm{path}})>0$ uniformly bounded below as $\delta\to 0^+$ (since removing the single edge $\{0,n-1\}$ leaves the connected path $P_n$), giving $V^*(L)-V^*(Q_\gamma)=O(\delta^2)$. For the spectral gap: by reflection symmetry $j\mapsto n-1-j$ of $C_n(\delta)$, the Laplacian $-L(\delta)=S_{\mathrm{path}}+\delta(e_0-e_{n-1})(e_0-e_{n-1})^\top$ decomposes into even (symmetric) and odd (antisymmetric) subspaces. On the even subspace, $(e_0-e_{n-1})^\top v=0$, so the even eigenvalues coincide with those of $P_n$ (smallest non-zero even eigenvalue $2(1-\cos\frac{2\pi}{n})$). On the odd subspace, the Fiedler vector of $P_n$ is strictly odd with eigenvalue $2(1-\cos\frac{\pi}{n})$ and $(e_0-e_{n-1})^\top v\neq 0$; by strict monotonicity of the Rayleigh quotient in $\delta\in(0,1)$, its lowest odd eigenvalue $\lambda_2(\delta)$ increases strictly from $2(1-\cos\frac{\pi}{n})$ (at $\delta=0$) to $2(1-\cos\frac{2\pi}{n})$ (at $\delta=1$), hence $\lambda_2(\delta)<2(1-\cos\frac{2\pi}{n})\le\lambda_3(\delta)$ is \emph{simple} for all $\delta\in(0,1)$ with an odd unit eigenvector $v_2$. Since $\lambda_2(\delta)<2(1-\cos\frac{2\pi}{n})\le 2$ for all $n\ge 4$, whereas for even $n\ge 4$ the unique kernel direction $v_{\mathrm{bip}}$ of $\Omega_0$ ($(v_{\mathrm{bip}})_j=(-1)^j$) has Rayleigh quotient $\frac{v_{\mathrm{bip}}^\top(-L(\delta))v_{\mathrm{bip}}}{\|v_{\mathrm{bip}}\|_2^2}=\frac{4(n-1)+4\delta}{n}>3>2>\lambda_2(\delta)$ (and for odd $n$, $\ker(\Omega_0)=\{0\}$), we have $v_2\notin\ker(\Omega_0)$, so $\Omega_0 v_2\neq 0$. Expanding the simple eigenvalue $\lambda_2(\gamma)$ of $S-\gamma\Omega_0$ to second order in $\gamma$ gives $\lambda_2'(0)=-v_2^\top\Omega_0 v_2=0$ and $\lambda_2''(0)=2\sum_{k=3}^n \frac{(v_k^\top\Omega_0 v_2)^2}{\lambda_k-\lambda_2}>0$.
 \end{proof}
 
 \section{High-Precision Numerical and Exhaustive Verification}
 \label{sec:numerics}
 
-All five theorems have been verified via our reproducible Python suite (\texttt{scripts/verify\_kirchhoff\_vorticity.py}, \texttt{tests/test\_kirchhoff\_vorticity.py}):
+All five theorems have been verified via our reproducible Python suite in \texttt{scripts/verify\_kirchhoff\_vorticity.py} and \texttt{tests/test\_kirchhoff\_vorticity.py}:
 \begin{itemize}
 \item \textbf{Theorem~\ref{thm:schur-shorted}:} Across $25$ random connected weighted graphs ($n\in[5,10]$) with random Dirichlet stationary measures $\pi$ and random Markov-admissible vorticities $J\in\cM(L,\pi)$, the Schur-complement formula~\eqref{eq:schur-var} and holding-time decomposition~\eqref{eq:holding-decomp} match direct Poisson solutions to maximum relative error $2.78\times 10^{-15}$ and $2.95\times 10^{-15}$, respectively, and the shorted limit~\eqref{eq:shorted-limit} matches $\gamma=10^4$ to $1.05\times 10^{-8}$.
 \item \textbf{Theorems~\ref{thm:immune}, \ref{thm:factor-critical}, and~\ref{thm:rank-bounds}(a):} Exhaustive testing over all $1{,}252$ non-empty non-isomorphic graphs in the NetworkX Graph Atlas ($1\le n\le 7$, including $994$ connected graphs on $3\le n\le 7$ vertices, of which $431$ are factor-critical) plus $213$ connected Erd\H{o}s--R\'enyi graphs ($5\le n\le 13$, $75$ factor-critical) yields \textbf{zero mismatches} for $\dim\cI(G)=c(G)+b_{\mathrm{bridge}}(G)+b_{\mathrm{bip}}(G)$, \textbf{zero mismatches} for the factor-criticality equivalence $\rho_{\mathrm{circ}}(G)=n-1\iff G\text{ factor-critical}$, and \textbf{zero mismatches} for exactness of the Block--Tutte bound~\eqref{eq:block-tutte} across all $n\le 7$.
