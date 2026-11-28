@@ -1,0 +1,644 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\bOne}{\mathbf{1}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Vorticity-Immune Subspaces and Kirchhoff Circulation Rank]{The Vorticity-Immune Subspace, Kirchhoff Circulation Rank, and Exact Topological Obstructions to Non-Reversible Acceleration of Finite Markov Chains}
+
+\author{Lluis Eriksson}
+\address{Independent Researcher}
+\email{editor@airr.science}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Reproducible verification suite, exhaustive Graph Atlas tests, 50-digit tables, and figures archived at \url{https://github.com/lluiseriksson/kirchhoff-vorticity-markov} (release tag \texttt{v1.0.0}).}
+
+\subjclass[2020]{Primary 60J27, 05C50; Secondary 05C70, 15A03, 60J22}
+\keywords{non-reversible Markov chains, asymptotic variance, vorticity, Kirchhoff circulation, factor-critical graphs, odd ear decomposition, Tutte rank, block-cut tree}
+
+\begin{document}
+
+\begin{abstract}
+Adding a divergence-free skew-symmetric vorticity $J\in\cZ_1(G)$ to a reversible finite Markov generator $L$ on a weighted graph $(G,w,\pi)$ preserves the stationary measure $\pi$ and never increases the asymptotic variance $\sigma^2(f, L+D_\pi^{-1}J)$ of any observable $f\in L_0^2(\pi)$. Which observables resist \emph{all} non-reversible perturbations on a given graph topology $G$, and which graphs admit a \emph{single} circulation driving the worst-case asymptotic variance $V^*(L+\gamma D_\pi^{-1}J)$ to zero as $\gamma\to\infty$?
+
+We establish a complete graph-topological and algebraic characterization resolving both questions sharply. First, via the Schur-complement variance identity $\Sigma(L+D_\pi^{-1}J)=2(S+\Omega^\top S^{-1}\Omega)^{-1}$ and monotone shorted-operator convergence, we prove that as $|\gamma|\to\infty$ the limiting variance $\lim_{|\gamma|\to\infty}\sigma^2(f,L+\gamma D_\pi^{-1}J)$ equals twice the squared Dirichlet norm of the $\cE$-orthogonal projection of $(-L)^{-1}f$ onto $\ker(J)$. Second, we determine the exact \emph{universal vorticity-immune potential space} $\cI(G):=\bigcap_{J\in\cZ_1(G)}\ker(J)$ for every finite graph $G$: a potential $v\in\R^V$ lies in $\cI(G)$ if and only if $v$ is constant on every non-bipartite $2$-connected block of $G$ and constant on each bipartition color class of every bipartite $2$-connected block ($|B|\ge 3$). Consequently, $\dim\cI(G)=c(G)+b_{\mathrm{bridge}}(G)+b_{\mathrm{bip}}(G)$, and every non-zero observable $f\in L_0^2(\pi)$ admits strict variance reduction within the Markov-admissible polytope $\cM(L,\pi)$ if and only if $G$ is connected, bridgeless, and has no bipartite $2$-connected block. Third, we uncover a sharp gap between per-observable acceleration and simultaneous global collapse governed by the \emph{Kirchhoff circulation rank} $\rho_{\mathrm{circ}}(G):=\max_{J\in\cZ_1(G)}\rank(J)$: using row-sum deletion, Tutte's theorem, and Lov\'asz's odd ear decomposition, we prove that simultaneous global variance collapse $\lim_{|\gamma|\to\infty}V^*(L+\gamma D_\pi^{-1}J)=0$ is achievable by a single circulation if and only if $\rho_{\mathrm{circ}}(G)=n-1$, if and only if $G$ is \emph{factor-critical}. For every non-factor-critical graph (including all even-order graphs, all bipartite graphs, and odd non-factor-critical graphs such as $K_{2,5}+e$), the circulation nullity $\nu_{\mathrm{circ}}(G):=n-1-\rho_{\mathrm{circ}}(G)\ge 1$ enforces a strictly positive Courant--Fischer variance floor $V^*(L+D_\pi^{-1}J)\ge 2/\lambda_{n+1-\nu_{\mathrm{circ}}(G)}(-L)$. Fourth, we prove the Block--Tutte upper bound $\rho_{\mathrm{circ}}(G)\le \sum_{|B|\ge 3} 2\min_{v\in B}\nu(B-v)$, verify its exactness across all $1{,}252$ non-empty graphs on $n\le 7$ vertices, and prove strict separation at $n=10,12,14$ via independent-set and bipartite doubly-zero-sum obstructions. Finally, within $\cM(L,\pi)$, we establish the exact continuous-time holding-time decomposition, an exact Chebyshev closed form for the total asymptotic variance on $C_n$, and sharp spectral-gap versus variance decoupling on bottleneck cycles $C_n(\delta)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Breaking detailed balance is a foundational strategy for accelerating convergence and reducing Monte Carlo variance in Markov chain sampling and non-equilibrium statistical physics~\cite{HwangHwangMaSheu1993,HwangHwangMaSheu2005,SunGomezSchmidhuber2010,ReyBelletSpiliopoulos2015,Bierkens2016,KaiserJackZimmer2017}. Let $G=(V,E)$ be a finite simple connected graph with $|V|=n\ge 2$, positive symmetric edge conductances $w_{ij}=w_{ji}>0$ for $\{i,j\}\in E$ ($w_{ij}=0$ otherwise), and a strictly positive target distribution $\pi\in\R_{>0}^V$ ($\sum_i \pi_i=1$). The associated reversible continuous-time Markov generator $L\in\R^{V\times V}$ has off-diagonal rates $L_{ij}=w_{ij}/\pi_i$ ($i\neq j$) and exit rates $q_i:=-L_{ii}=\sum_{j\neq i} L_{ij}>0$, satisfying detailed balance $\pi_i L_{ij}=\pi_j L_{ji}=w_{ij}$ and stationarity $\pi^\top L=0$.
+
+Any non-reversible generator $Q$ supported on $G$ sharing both the stationary measure $\pi$ and the reversible skeleton (additive symmetrization) $\frac{1}{2}(Q + D_\pi^{-1}Q^\top D_\pi)=L$ takes the unique form
+\begin{equation}
+\label{eq:Q-decomp}
+Q \;=\; L + D_\pi^{-1} J,
+\qquad
+J \in \cZ_1(G) \;:=\; \bigl\{ J\in\R^{V\times V} : J^\top = -J,\; \supp(J)\subseteq E,\; J\bOne = 0 \bigr\},
+\end{equation}
+where $D_\pi:=\diag(\pi)$, $\supp(J):=\{\{i,j\}:J_{ij}\neq 0\}$, and $\cZ_1(G)$ is the real \emph{Kirchhoff circulation space} (cycle space) of $G$. Requiring non-negative off-diagonal transition rates $Q_{ij}\ge 0$ ($i\neq j$) restricts $J$ to the symmetric convex \emph{Markov-admissible vorticity polytope}
+\begin{equation}
+\label{eq:markov-polytope}
+\cM(L,\pi) \;:=\; \bigl\{ Q = L + D_\pi^{-1} J : J\in\cZ_1(G),\; |J_{ij}|\le w_{ij}\;\forall\,\{i,j\}\in E \bigr\},
+\end{equation}
+while the unbounded ray $Q_\gamma:=L+\gamma D_\pi^{-1}J$ ($\gamma\in\R$) governs large-vorticity / small-diffusivity acceleration limits (equivalently scaling the reversible skeleton $L$ by $|\gamma|^{-1}$ at fixed $J$, as in~\cite{FrankeHwangPaiSheu2010,ReyBelletSpiliopoulos2015,KaiserJackZimmer2017}).
+
+For any zero-mean observable $f\in L_0^2(\pi):=\{f\in\R^V:\langle f,\bOne\rangle_\pi=0\}$ (with $\langle u,v\rangle_\pi:=\sum_i \pi_i u_i v_i$), the asymptotic variance of the ergodic average $T^{-1}\int_0^T f(X_t)\,dt$ is
+\begin{equation}
+\label{eq:asymp-var-def}
+\sigma^2(f, Q) \;:=\; 2\bigl\langle f,\,(-Q)^{-1} f\bigr\rangle_\pi,
+\end{equation}
+where $(-Q)^{-1}$ denotes the unique inverse of $-Q$ on $L_0^2(\pi)$ (which exists for every $Q=L+D_\pi^{-1}J$, $J\in\cZ_1(G)$, even outside $\cM(L,\pi)$, since $\langle u,(-Q)u\rangle_\pi=\langle u,(-L)u\rangle_\pi>0$ for all non-constant $u$). It is well known~\cite{HwangNormandWu2015,ReyBelletSpiliopoulos2015,Bierkens2016,KaiserJackZimmer2017} that adding vorticity never increases $\sigma^2(f,L+D_\pi^{-1}J)\le \sigma^2(f,L)$ for any $f\in L_0^2(\pi)$.
+
+Yet three fundamental structural questions concerning the \emph{topological limits} of non-reversible acceleration on a finite graph $G$ have remained open:
+\begin{enumerate}
+\item \emph{Universal Vorticity Immunity:} Which observables $f\in L_0^2(\pi)$ satisfy $\sigma^2(f,L+D_\pi^{-1}J)=\sigma^2(f,L)$ for \emph{every} circulation $J\in\cZ_1(G)$, and how does the dimension of this immune subspace depend on the block structure of $G$?
+\item \emph{Global Single-Circulation Collapse vs.\ Parity and Matching Obstructions:} When does a \emph{single} circulation $J\in\cZ_1(G)$ drive the worst-case asymptotic variance $V^*(L+\gamma D_\pi^{-1}J):=\sup_{\|f\|_\pi=1,\,f\in L_0^2(\pi)}\sigma^2(f,L+\gamma D_\pi^{-1}J)$ to $0$ as $|\gamma|\to\infty$, and what universal lower bound governs $V^*$ when global collapse fails?
+\item \emph{Kirchhoff Circulation Rank vs.\ Tutte Matching Rank:} For unconstrained skew-symmetric matrices supported on $G$, Tutte's classical theorem~\cite{Tutte1947} yields $\max\rank(A)=2\nu(G)$, where $\nu(G)$ is the matching number. How does imposing Kirchhoff's conservation law $J\bOne=0$ constrain the maximum achievable rank $\rho_{\mathrm{circ}}(G):=\max_{J\in\cZ_1(G)}\rank(J)$?
+\end{enumerate}
+
+\subsection*{Overview of Main Results}
+\begin{itemize}
+\item \textbf{Shorted-Operator Infinite-Vorticity Limit and Holding-Time Floor (Theorem~\ref{thm:schur-shorted}).} In $L_0^2(\pi)$-orthonormal coordinates, $\Sigma(L+D_\pi^{-1}J)=2(S+\Omega^\top S^{-1}\Omega)^{-1}$. Sending $|\gamma|\to\infty$ converges monotonically to the Dirichlet shorted operator $\lim_{|\gamma|\to\infty}\sigma^2(f,L+\gamma D_\pi^{-1}J)=2\|P_{\ker(J)}^{\cE}(-L)^{-1}f\|_{\cE}^2$. Within $\cM(L,\pi)$, every generator obeys $\sigma^2(f,Q)=\sum_i (\pi_i/q_i)f_i^2 + \sum_i \pi_i q_i \Var_{P(i,\cdot)}(v)\ge \langle f,D_q^{-1}f\rangle_\pi$, isolating the irreducible exponential holding-time variance floor.
+
+\item \textbf{Block--Bipartite Formula for the Universal Vorticity-Immune Subspace (Theorem~\ref{thm:immune}).} For every finite graph $G$, a potential $v\in\R^V$ belongs to $\cI(G):=\bigcap_{J\in\cZ_1(G)}\ker(J)$ if and only if $v$ is constant on every non-bipartite $2$-connected block of $G$ and constant on each color class of every bipartite $2$-connected block ($|B|\ge 3$). Hence
+\[
+\dim \cI(G) \;=\; c(G) + b_{\mathrm{bridge}}(G) + b_{\mathrm{bip}}(G).
+\]
+On every connected bipartite graph (including hypercubes $Q_d$, even cycles $C_{2k}$, and complete bipartite graphs $K_{m,n}$), the bipartition parity observable $(-L)(\bOne_A-\bOne_B)$ is completely immune to every non-reversible perturbation. Moreover, every non-zero $f\in L_0^2(\pi)$ admits strict variance reduction within $\cM(L,\pi)$ if and only if $G$ is connected, bridgeless, and has no bipartite $2$-connected block ($b_{\mathrm{bridge}}(G)=b_{\mathrm{bip}}(G)=0$).
+
+\item \textbf{Factor-Criticality Equivalence for Global Collapse and Courant--Fischer Floors (Theorem~\ref{thm:factor-critical}).} Simultaneous global variance collapse $\lim_{|\gamma|\to\infty}V^*(L+\gamma D_\pi^{-1}J)=0$ is achievable by a single circulation $J\in\cZ_1(G)$ if and only if $\rho_{\mathrm{circ}}(G)=n-1$, if and only if $G$ is \emph{factor-critical} (every $G-v$ has a perfect matching; equivalently, $G$ admits an odd ear decomposition~\cite{Lovasz1972}). Whenever $G$ is not factor-critical—including \emph{every} graph of even order (Pfaffian parity obstruction), every bipartite graph, and odd non-factor-critical graphs such as $K_{2,5}+e$—the circulation nullity $\nu_{\mathrm{circ}}(G):=n-1-\rho_{\mathrm{circ}}(G)\ge 1$ enforces the universal variance floor
+\[
+\inf_{J\in\cZ_1(G)} V^*(L+D_\pi^{-1}J) \;\ge\; \frac{2}{\lambda_{n+1-\nu_{\mathrm{circ}}(G)}(-L)} \;\ge\; \frac{2}{\lambda_{\max}(-L)} \;>\; 0.
+\]
+In particular, on every even complete graph $K_{2k}$ ($k\ge 2$), every individual observable can be driven to zero variance by an observable-dependent circulation, yet \emph{no} single circulation reduces $V^*$ at all ($V^*(L+D_\pi^{-1}J)=V^*(L)$ for all $J\in\cZ_1(K_{2k})$).
+
+\item \textbf{Kirchhoff Circulation Rank Bounds and Strict Separation from Tutte Rank (Theorem~\ref{thm:rank-bounds}).} By row/column deletion under $J\bOne=0$ and block decomposition, $\rho_{\mathrm{circ}}(G)\le \sum_{|B|\ge 3} 2\min_{v\in B}\nu(B-v)$, which is exact across all $1{,}252$ non-empty graphs on $n\le 7$ vertices. However, independent-set and bipartite doubly-zero-sum obstructions strictly beat this Block--Tutte bound starting at $n=10$ (bipartite $\mathrm{ring}(2K_{2,3})$, $\rho_{\mathrm{circ}}=4<6$) and $n=12$ (non-bipartite $\mathrm{ring}(3C_4^{\mathrm{opp}})$, $\rho_{\mathrm{circ}}=8<10$).
+
+\item \textbf{Exact Chebyshev Trace Collapse and Bottleneck Decoupling (Theorem~\ref{thm:cycles}).} On the uniform cycle $C_n$ with Markov-admissible vorticity $\gamma\in(0,1]$, the total asymptotic variance satisfies the exact Chebyshev formula $\Tr_{L_0^2(\pi)}(\Sigma(Q_\gamma))=\frac{n}{2\gamma}\frac{1+((1-\gamma)/(1+\gamma))^n}{1-((1-\gamma)/(1+\gamma))^n}-\frac{1}{2\gamma^2}$, interpolating from $(n^2-1)/6$ to the holding-time floor $(n-1)/2$ with zero spectral-gap increase; introducing a single bottleneck edge of conductance $\delta\in(0,1]$ decouples spectral-gap enhancement (peaking at $+66\%$ near $\delta\approx 0.11$ on $C_{10}(\delta)$) from variance reduction (monotone in $\delta$, choked quadratically as $1+O(\delta^2)$ as $\delta\to 0^+$).
+\end{itemize}
+
+\section{Schur-Complement Variance Operator, Shorted Limit, and Holding-Time Floor}
+\label{sec:schur}
+
+Let $(G,w,\pi)$ be a finite connected weighted graph ($|V|=n\ge 2$) with reversible generator $L=D_\pi^{-1}(W-D_w)$, where $W=(w_{ij})$, $D_w=\diag(d_i)$ ($d_i=\sum_j w_{ij}>0$), and exit rates $q_i=d_i/\pi_i>0$. Define the Dirichlet form $\cE(u,v):=\langle u,(-L)v\rangle_\pi = \frac{1}{2}\sum_{i,j} w_{ij}(u_i-u_j)(v_i-v_j)$ and its induced seminorm $\|u\|_{\cE}:=\cE(u,u)^{1/2}$. Passing to $L^2(\pi)$-isometric coordinates $\tilde{f}=D_\pi^{1/2}f$, the symmetric operator $S_{\mathrm{full}}:=D_\pi^{-1/2}(D_w-W)D_\pi^{-1/2}\succeq 0$ has simple kernel $\operatorname{span}(\sqrt{\pi})$ and eigenvalues $0=\lambda_1(-L)<\lambda_2(-L)\le\dots\le\lambda_n(-L)$. Fix an orthonormal basis matrix $U\in\R^{n\times(n-1)}$ for $\sqrt{\pi}^\perp$, and set
+\[
+S \;:=\; U^\top S_{\mathrm{full}} U \;\succ\; 0,
+\qquad
+\Omega(J) \;:=\; U^\top D_\pi^{-1/2} J D_\pi^{-1/2} U \;=\; -\Omega(J)^\top \in \R^{(n-1)\times(n-1)}.
+\]
+Because $J\bOne=0$ and $J^\top=-J$, the skew-symmetric matrix $D_\pi^{-1/2} J D_\pi^{-1/2}$ annihilates $\sqrt{\pi}$ and leaves $\sqrt{\pi}^\perp$ invariant. Therefore, on $L_0^2(\pi)$ identified isometrically with $\R^{n-1}$ via $f\mapsto \tilde{f}_0:=U^\top D_\pi^{1/2}f$, the operator $-Q_\gamma=-L-\gamma D_\pi^{-1}J$ acts as $S-\gamma\Omega(J)$.
+
+\begin{theorem}[Schur-complement variance, shorted infinite-vorticity limit, and holding-time floor]
+\label{thm:schur-shorted}
+Let $J\in\cZ_1(G)$ and $Q_\gamma:=L+\gamma D_\pi^{-1}J$ for $\gamma\in\R$.
+\begin{enumerate}
+\item[(a)] \emph{Schur-complement identity.} For every $\gamma\in\R$, $S-\gamma\Omega(J)$ is invertible and the asymptotic variance operator $\Sigma(Q_\gamma):=2\Sym((S-\gamma\Omega(J))^{-1})$ on $\R^{n-1}\cong L_0^2(\pi)$ satisfies
+\begin{equation}
+\label{eq:schur-var}
+\Sigma(Q_\gamma) \;=\; 2\bigl(S + \gamma^2 \Omega(J)^\top S^{-1} \Omega(J)\bigr)^{-1} \;\preceq\; 2S^{-1} \;=\; \Sigma(L),
+\end{equation}
+with $\sigma^2(f,Q_\gamma)=\tilde{f}_0^\top \Sigma(Q_\gamma)\tilde{f}_0$ for all $f\in L_0^2(\pi)$.
+\item[(b)] \emph{Exact shorted-operator limit as $|\gamma|\to\infty$.} As $|\gamma|\to\infty$, $\sigma^2(f,Q_\gamma)$ decreases monotonically to
+\begin{equation}
+\label{eq:shorted-limit}
+\lim_{|\gamma|\to\infty} \sigma^2(f,Q_\gamma)
+\;=\; 2\,\bigl\| P_{\ker(J)}^{\cE} (-L)^{-1} f \bigr\|_{\cE}^2
+\;=\; 2 \sup_{v\in\ker(J)} \bigl\{ 2\langle f, v\rangle_\pi - \cE(v,v) \bigr\},
+\end{equation}
+where $P_{\ker(J)}^{\cE}$ denotes the $\cE$-orthogonal projection on $\R^V/\operatorname{span}(\bOne)$ onto $\ker(J)/\operatorname{span}(\bOne)$. In particular, for any $f\in L_0^2(\pi)$:
+\begin{itemize}
+\item $\sigma^2(f,Q_\gamma)=\sigma^2(f,L)$ for all $\gamma\in\R$ (equivalently, for some $\gamma\neq 0$) $\iff$ $(-L)^{-1}f\in\ker(J)$;
+\item $\lim_{|\gamma|\to\infty}\sigma^2(f,Q_\gamma)=0$ $\iff$ $\langle f,v\rangle_\pi=0$ for every $v\in\ker(J)$.
+\end{itemize}
+\item[(c)] \emph{Continuous-time holding-time decomposition.} Whenever $Q\in\cM(L,\pi)$ is a valid Markov generator, write $-Q=D_q(I-P)$ where $q_i=-Q_{ii}=-L_{ii}>0$ and $P$ is the embedded jump stochastic matrix. For every $f\in L_0^2(\pi)$ with Poisson solution $v=(-Q)^{-1}f$,
+\begin{equation}
+\label{eq:holding-decomp}
+\sigma^2(f, Q) \;=\; \sum_{i=1}^n \frac{\pi_i}{q_i}\,f_i^2 \;+\; \sum_{i=1}^n \pi_i q_i\,\Var_{P(i,\cdot)}(v)
+\;\ge\; \langle f, D_q^{-1} f\rangle_\pi.
+\end{equation}
+Equality holds in $\sigma^2(f,Q)=\langle f,D_q^{-1}f\rangle_\pi$ for all $f\in L_0^2(\pi)$ if and only if $P$ is a single cyclic permutation (a directed Hamiltonian cycle); within $\cM(L,\pi)$, this is attainable if and only if $(G,w)$ is a single cycle $C_n$ ($n\ge 3$) with uniform edge conductances $w_{ij}=c>0$ and maximal circulation $|J_{ij}|=c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} Since $S\succ 0$ and $\Omega:=-\Omega^\top=\Omega(J)$, for any non-zero $x\in\R^{n-1}$ we have $x^\top(S-\gamma\Omega)x=x^\top S x>0$, so $S-\gamma\Omega$ and $S+\gamma\Omega=(S-\gamma\Omega)^\top$ are invertible. Using the algebraic identity
+\begin{align*}
+\frac{1}{2}\Bigl((S-\gamma\Omega)^{-1} + (S+\gamma\Omega)^{-1}\Bigr)
+&= (S-\gamma\Omega)^{-1} S (S+\gamma\Omega)^{-1} \\
+&= \bigl((S+\gamma\Omega)S^{-1}(S-\gamma\Omega)\bigr)^{-1}
+\;=\; \bigl(S + \gamma^2\Omega^\top S^{-1}\Omega\bigr)^{-1}
+\end{align*}
+(where $\pm\gamma\Omega$ cancels and $-\Omega S^{-1}\Omega=\Omega^\top S^{-1}\Omega$) establishes~\eqref{eq:schur-var} (cf.~\cite{HwangNormandWu2015,Bierkens2016,KaiserJackZimmer2017}). Since $\gamma^2\Omega^\top S^{-1}\Omega\succeq 0$, operator monotonicity of inversion on positive definite matrices gives $\Sigma(Q_\gamma)\preceq 2S^{-1}=\Sigma(L)$.
+
+\emph{Proof of (b).} By quadratic Legendre duality for the positive definite matrix $S+\gamma^2\Omega^\top S^{-1}\Omega$,
+\begin{equation}
+\label{eq:var-dual}
+\frac{1}{2}\sigma^2(f,Q_\gamma)
+\;=\; \tilde{f}_0^\top (S+\gamma^2\Omega^\top S^{-1}\Omega)^{-1}\tilde{f}_0
+\;=\; \sup_{y\in\R^{n-1}} \Bigl\{ 2\tilde{f}_0^\top y - y^\top S y - \gamma^2 \|\Omega y\|_{S^{-1}}^2 \Bigr\}.
+\end{equation}
+Let $K:=\ker(\Omega)\subseteq\R^{n-1}$ and let $K^\perp$ be its Euclidean orthogonal complement. Restricting the supremum in~\eqref{eq:var-dual} to $y\in K$ eliminates the $\gamma^2$ penalty and yields the uniform lower bound
+\[
+\frac{1}{2}\sigma^2(f,Q_\gamma) \;\ge\; \sup_{y\in K}\bigl\{2\tilde{f}_0^\top y - y^\top S y\bigr\}.
+\]
+Conversely, since $|\gamma|\mapsto\sigma^2(f,Q_\gamma)$ is non-increasing, write the unique maximizer $y_\gamma=(S+\gamma^2\Omega^\top S^{-1}\Omega)^{-1}\tilde{f}_0$ in~\eqref{eq:var-dual} as $y_\gamma=y_\gamma^K + y_\gamma^\perp$ ($y_\gamma^K\in K$, $y_\gamma^\perp\in K^\perp$). Evaluating at the maximizer gives
+\[
+y_\gamma^\top S y_\gamma + \gamma^2\|\Omega y_\gamma^\perp\|_{S^{-1}}^2 \;=\; \frac{1}{2}\sigma^2(f,Q_\gamma) \;\le\; \frac{1}{2}\sigma^2(f,L).
+\]
+Since $S\succ 0$ and $\Omega|_{K^\perp}$ is injective, $\|y_\gamma\|_2$ is uniformly bounded while $\|y_\gamma^\perp\|_2=O(|\gamma|^{-1})\to 0$. Extracting a subsequence with $y_{\gamma_m}^K\to y_\infty\in K$ gives
+\[
+\limsup_{|\gamma|\to\infty}\frac{1}{2}\sigma^2(f,Q_\gamma)
+\;\le\; \limsup_{m\to\infty}\bigl(2\tilde{f}_0^\top y_{\gamma_m} - y_{\gamma_m}^\top S y_{\gamma_m}\bigr)
+\;=\; 2\tilde{f}_0^\top y_\infty - y_\infty^\top S y_\infty
+\;\le\; \sup_{y\in K}\bigl\{2\tilde{f}_0^\top y - y^\top S y\bigr\}.
+\]
+Now note that $v\mapsto y:=U^\top D_\pi^{1/2}v$ maps $\R^V/\operatorname{span}(\bOne)$ isomorphically onto $\R^{n-1}$, satisfies $U y = D_\pi^{1/2}(v - \langle v,\bOne\rangle_\pi\bOne)$, and maps $\ker(J)/\operatorname{span}(\bOne)$ onto $K=\ker(\Omega)$ because $J\bOne=0$ implies
+\[
+\Omega(U^\top D_\pi^{1/2}v)=0 \iff D_\pi^{-1/2}J D_\pi^{-1/2}(U U^\top D_\pi^{1/2}v)=0 \iff J(v - \langle v,\bOne\rangle_\pi\bOne)=0 \iff Jv=0.
+\]
+Moreover, $2\tilde{f}_0^\top y - y^\top S y = 2\langle f,v\rangle_\pi - \cE(v,v) = 2\cE(v_0,v)-\cE(v,v)$ where $v_0:=(-L)^{-1}f$, whose supremum over $v\in\ker(J)$ equals $\|P_{\ker(J)}^{\cE}v_0\|_{\cE}^2$, establishing~\eqref{eq:shorted-limit}. For the two equivalences: the unique maximizer of~\eqref{eq:var-dual} at $\gamma=0$ is $y_0=S^{-1}\tilde{f}_0$ (corresponding to $v_0=(-L)^{-1}f$), so $\sigma^2(f,Q_\gamma)=\sigma^2(f,L)$ for some (hence all) $\gamma\neq 0$ iff $\Omega y_0=0$, i.e., $v_0\in\ker(J)$; and~\eqref{eq:shorted-limit} vanishes iff $v_0\perp_{\cE}\ker(J)$, i.e., $\cE(v_0,v)=\langle f,v\rangle_\pi=0$ for all $v\in\ker(J)$.
+
+\emph{Proof of (c).} Note that $\tilde{\pi}_i:=\pi_i q_i/\bar{q}$ ($\bar{q}:=\sum_i \pi_i q_i$) is stationary for the jump chain $P$ because $\sum_i \pi_i q_i P_{ij}=\sum_{i\neq j}\pi_i Q_{ij}=\pi_j q_j$ (using $P_{ii}=0$ and $\pi^\top Q=0$). Since $(-Q)v=D_q(I-P)v=f$, we obtain the continuous-time counterpart of Gordin's martingale decomposition~\cite{Gordin1969,KipnisVaradhan1986}:
+\begin{align*}
+\sigma^2(f,Q)
+&= 2\langle D_q(I-P)v,\,v\rangle_\pi
+\;=\; 2\bar{q}\langle (I-P)v,\,v\rangle_{\tilde{\pi}} \\
+&= \bar{q}\|(I-P)v\|_{\tilde{\pi}}^2 + \bar{q}\bigl(\|v\|_{\tilde{\pi}}^2 - \|Pv\|_{\tilde{\pi}}^2\bigr) \\
+&= \sum_{i=1}^n \pi_i q_i \left(\frac{f_i}{q_i}\right)^2 + \sum_{i=1}^n \pi_i q_i\Bigl(\sum_{j=1}^n P_{ij}v_j^2 - \bigl((Pv)_i\bigr)^2\Bigr),
+\end{align*}
+where the last step uses $\sum_i \tilde{\pi}_i (P(v^2))_i=\sum_i \tilde{\pi}_i v_i^2=\|v\|_{\tilde{\pi}}^2$. This proves~\eqref{eq:holding-decomp}. Equality $\sigma^2(f,Q)=\langle f,D_q^{-1}f\rangle_\pi$ holds for all $f\in L_0^2(\pi)$ iff $\Var_{P(i,\cdot)}(v)=0$ for every $i$ and every $v\in\R^V$, which holds iff every row $P(i,\cdot)$ is a point mass, i.e., $P$ is a permutation matrix; connectivity of $G$ forces $P$ to be a single $n$-cycle (since $P_{ii}=0$, $n\ge 2$; within simple graphs without multi-edges, $P$ being a directed cycle with no reverse edges requires $n\ge 3$). Within $\cM(L,\pi)$, $P_{ij}=(w_{ij}+J_{ij})/d_i\in\{0,1\}$ with $|J_{ij}|\le w_{ij}$ forces $J_{ij}=\pm w_{ij}$ on every edge (eliminating every reverse edge $w_{ij}-|J_{ij}|=0$), so the undirected support $G$ is a single $n$-cycle $C_n$ ($n\ge 3$), and $J\bOne=0$ forces all edge conductances $w_{ij}=|J_{ij}|$ to be equal.
+\end{proof}
+
+\section{The Universal Vorticity-Immune Subspace $\cI(G)$}
+\label{sec:immune}
+
+Theorem~\ref{thm:schur-shorted}(b) shows that an observable $f\in L_0^2(\pi)$ is unaffected by a circulation $J\in\cZ_1(G)$ if and only if its reversible Poisson potential $(-L)^{-1}f$ lies in $\ker(J)$. We therefore define the \emph{universal vorticity-immune potential space} and \emph{universal vorticity-immune observable space} of $G$:
+\begin{equation}
+\label{eq:immune-def}
+\cI(G) \;:=\; \bigcap_{J\in\cZ_1(G)} \ker(J) \;\subseteq\; \R^V,
+\qquad
+\cF_{\mathrm{imm}}(G,L) \;:=\; (-L)\cI(G) \;\subseteq\; L_0^2(\pi).
+\end{equation}
+Remarkably, $\cI(G)$ depends \emph{solely on the unweighted graph topology $G$}. Recall that every finite simple graph $G$ decomposes uniquely into its maximal $2$-vertex-connected subgraphs (blocks) $\cB(G)$: each block $B\in\cB(G)$ is either an isolated vertex ($|B|=1$), a bridge ($|B|=2$, i.e., a $K_2$ cut-edge), or a $2$-connected subgraph with $|B|\ge 3$. Let $c(G)$ denote the number of connected components of $G$, $b_{\mathrm{bridge}}(G)$ the number of bridges, and $b_{\mathrm{bip}}(G)$ the number of bipartite blocks with $|B|\ge 3$.
+
+\begin{theorem}[Block--bipartite characterization of the universal vorticity-immune subspace]
+\label{thm:immune}
+Let $G=(V,E)$ be any finite simple graph.
+\begin{enumerate}
+\item[(a)] \emph{Exact structural description.} A potential $v\in\R^V$ belongs to $\cI(G)$ if and only if:
+\begin{itemize}
+\item $v$ is constant on every non-bipartite $2$-connected block $B\in\cB(G)$ ($|B|\ge 3$); and
+\item $v$ is constant on each of the two bipartition color classes $A_B, B_B$ of every bipartite $2$-connected block $B\in\cB(G)$ ($|B|\ge 3$).
+\end{itemize}
+(Bridges and isolated vertices impose no constraint on $v$.)
+\item[(b)] \emph{Exact dimension formula.}
+\begin{equation}
+\label{eq:dim-immune}
+\dim\cI(G) \;=\; c(G) + b_{\mathrm{bridge}}(G) + b_{\mathrm{bip}}(G).
+\end{equation}
+When $G$ is connected with reversible generator $L$, $\dim\cF_{\mathrm{imm}}(G,L) = b_{\mathrm{bridge}}(G)+b_{\mathrm{bip}}(G)$.
+\item[(c)] \emph{Universal lower bound and strict-reduction dichotomy.} Suppose $G$ is connected ($n\ge 2$). For every $f\in L_0^2(\pi)$ and every $J\in\cZ_1(G)$,
+\begin{equation}
+\label{eq:immune-lower}
+\sigma^2(f, L + D_\pi^{-1}J) \;\ge\; 2\,\bigl\| P_{\cI(G)}^{\cE}(-L)^{-1} f \bigr\|_{\cE}^2,
+\end{equation}
+and $\sigma^2(f,L+D_\pi^{-1}J)=\sigma^2(f,L)$ holds for all $J\in\cZ_1(G)$ if and only if $f\in\cF_{\mathrm{imm}}(G,L)$. Consequently, the following are equivalent:
+\begin{enumerate}
+\item[(i)] every non-zero $f\in L_0^2(\pi)$ admits strict variance reduction within the Markov-admissible polytope: $\inf_{Q\in\cM(L,\pi)}\sigma^2(f,Q)<\sigma^2(f,L)$;
+\item[(ii)] every non-zero $f\in L_0^2(\pi)$ admits strict variance reduction over $\cZ_1(G)$: $\inf_{J\in\cZ_1(G)}\sigma^2(f,L+D_\pi^{-1}J)<\sigma^2(f,L)$;
+\item[(iii)] $\cI(G)=\operatorname{span}(\bOne)$, i.e., $G$ is bridgeless and every $2$-connected block of $G$ is non-bipartite ($b_{\mathrm{bridge}}(G)=b_{\mathrm{bip}}(G)=0$).
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} Because the simple cycles of $G$ span $\cZ_1(G)$ as a real vector space, $v\in\cI(G)$ if and only if $J_C v=0$ for every simple cycle $C=(u_0,u_1,\dots,u_{k-1},u_0)$ of $G$, where $J_C\in\cZ_1(G)$ assigns unit flow $u_r\to u_{r+1}$ around $C$ (indices modulo $k$). Evaluating $J_C v$ at $u_r$ gives
+\begin{equation}
+\label{eq:cycle-action}
+(J_C v)_{u_r} \;=\; v(u_{r+1}) - v(u_{r-1}) \qquad (r=0,1,\dots,k-1),
+\end{equation}
+and $(J_C v)_x = 0$ for $x\notin V(C)$. Because every simple cycle lies inside a single $2$-connected block $B\in\cB(G)$ ($|B|\ge 3$), the condition $v\in\cI(G)$ decouples block by block, with bridges and isolated vertices imposing no constraints.
+
+Fix a $2$-connected block $B$ with $|B|\ge 3$.
+\emph{Sufficiency:} If $B$ is non-bipartite and $v|_B$ is constant,~\eqref{eq:cycle-action} vanishes for all cycles $C\subseteq B$. If $B$ is bipartite with color classes $A_B\sqcup B_B$ and $v$ is constant on $A_B$ and constant on $B_B$, then along any cycle $C=(u_0,\dots,u_{k-1})\subseteq B$, both $u_{r-1}$ and $u_{r+1}$ are neighbors of $u_r$, hence lie in the same color class; thus $v(u_{r+1})=v(u_{r-1})$ and $J_C v=0$.
+
+\emph{Necessity:} Suppose $J_C v=0$ for every simple cycle $C\subseteq B$. Let $x,y\in V(B)$ be any two distinct vertices sharing a common neighbor $z\in V(B)$ (a $2$-edge path $x-z-y$ in $B$). Because $B$ is $2$-vertex-connected, $B-z$ is connected, so there exists a simple path $P$ in $B-z$ joining $x$ to $y$. Adjoining the edges $xz$ and $zy$ yields a simple cycle $C=P\cup\{xz,zy\}\subseteq B$ in which $x$ and $y$ are the two neighbors of $z$; evaluating~\eqref{eq:cycle-action} at $z$ forces $v(x)=v(y)$. Hence $v$ is constant on every connected component of the $2$-step graph $B^{[2]}$ (vertex set $V(B)$, edges joining vertices at distance $2$ along a $2$-edge path in $B$). Since $B$ is connected:
+\begin{itemize}
+\item if $B$ is bipartite with color classes $A_B\sqcup B_B$, any two vertices in the same color class are joined by an even-length walk in $B$, hence lie in the same component of $B^{[2]}$, forcing $v$ to be constant on $A_B$ and constant on $B_B$;
+\item if $B$ is non-bipartite, $B$ contains an odd cycle, so any pair of adjacent vertices—and hence every pair of vertices in $B$—is joined by an even-length walk in $B$, making $B^{[2]}$ connected and forcing $v$ to be constant on all of $B$.
+\end{itemize}
+
+\emph{Proof of (b).} It suffices to consider a single connected component ($c(G)=1$). If $|V|=1$, $b_{\mathrm{bridge}}=b_{\mathrm{bip}}=0$ and $\dim\cI(G)=1$, matching~\eqref{eq:dim-immune}. For $|V|\ge 2$, every block has $|B|\ge 2$, and the \emph{block-cut tree} $T(G)$ (whose vertices are the blocks and cut-vertices of $G$, with edges joining each cut-vertex to its incident blocks) is a tree~\cite[Lemma~3.1.4]{Diestel2017}. Root $T(G)$ at an arbitrary block $B_0$ and traverse $T(G)$ outward. Pinning the value of $v$ at a single chosen vertex in $B_0$ gives $1$ initial degree of freedom. Whenever a block $B\in\cB(G)$ is visited, it shares exactly one vertex (its parent cut-vertex in $T(G)$, or the root vertex for $B_0$) with the previously visited union of blocks; by Part~(a), extending $v$ across $B$ adds:
+\begin{itemize}
+\item $0$ degrees of freedom if $B$ is non-bipartite ($|B|\ge 3$, $v|_B$ constant);
+\item $1$ degree of freedom if $B$ is a bridge ($|B|=2$, value at the opposite endpoint);
+\item $1$ degree of freedom if $B$ is bipartite ($|B|\ge 3$, constant value on the opposite color class).
+\end{itemize}
+Because $T(G)$ is acyclic, these choices are independent, giving $\dim\cI(G)=1+b_{\mathrm{bridge}}(G)+b_{\mathrm{bip}}(G)$. Summing over connected components yields~\eqref{eq:dim-immune}. For connected $G$, $\ker(-L)=\operatorname{span}(\bOne)\subseteq\cI(G)$, so $\dim\cF_{\mathrm{imm}}(G,L)=\dim\cI(G)-1=b_{\mathrm{bridge}}(G)+b_{\mathrm{bip}}(G)$.
+
+\emph{Proof of (c).} Since $\cI(G)\subseteq\ker(J)$ for every $J\in\cZ_1(G)$, Theorem~\ref{thm:schur-shorted}(a)--(b) gives
+\[
+\sigma^2(f,L+D_\pi^{-1}J) \;\ge\; 2\bigl\|P_{\ker(J)}^{\cE}(-L)^{-1}f\bigr\|_{\cE}^2
+\;\ge\; 2\bigl\|P_{\cI(G)}^{\cE}(-L)^{-1}f\bigr\|_{\cE}^2,
+\]
+proving~\eqref{eq:immune-lower}. By Theorem~\ref{thm:schur-shorted}(b), $\sigma^2(f,L+D_\pi^{-1}J)=\sigma^2(f,L)$ for all $J\in\cZ_1(G)$ iff $(-L)^{-1}f\in\bigcap_{J\in\cZ_1(G)}\ker(J)=\cI(G)$, i.e., $f\in\cF_{\mathrm{imm}}(G,L)$. For the equivalence (i)$\Leftrightarrow$(ii)$\Leftrightarrow$(iii): (i)$\Rightarrow$(ii) is immediate since $\cM(L,\pi)\subseteq\{L+D_\pi^{-1}J:J\in\cZ_1(G)\}$; (ii)$\Rightarrow$(iii) follows because any non-zero $f\in\cF_{\mathrm{imm}}(G,L)$ cannot be strictly reduced; and (iii)$\Rightarrow$(i) holds because if $\cI(G)=\operatorname{span}(\bOne)$ and $f\in L_0^2(\pi)\setminus\{0\}$, then $v_0:=(-L)^{-1}f\notin\cI(G)$, so there exists $J\in\cZ_1(G)$ with $Jv_0\neq 0$, and scaling $J$ by $\varepsilon>0$ small enough that $|\varepsilon J_{ij}|\le w_{ij}$ for all $\{i,j\}\in E$ produces a valid Markov generator $Q=L+\varepsilon D_\pi^{-1}J\in\cM(L,\pi)$ with $\sigma^2(f,Q)<\sigma^2(f,L)$ strictly by Theorem~\ref{thm:schur-shorted}(b).
+\end{proof}
+
+\begin{corollary}[Universal immunity of bipartition parity on bipartite graphs]
+\label{cor:bipartite-parity}
+Let $G=(A\sqcup B,E)$ be any connected bipartite graph ($|A|,|B|\ge 1$) with arbitrary conductances $w$ and stationary distribution $\pi$. Let $v_{\mathrm{bip}}:=\bOne_A-\bOne_B\in\cI(G)$ and $f_{\mathrm{bip}}:=(-L)v_{\mathrm{bip}}\in L_0^2(\pi)$ (for a $d$-regular uniform walk, $f_{\mathrm{bip}}=2d(\bOne_A-\bOne_B)$ is the top Laplacian eigenfunction). Then $\sigma^2(f_{\mathrm{bip}}, L+D_\pi^{-1}J)=\sigma^2(f_{\mathrm{bip}}, L)$ identically for every circulation $J\in\cZ_1(G)$ of arbitrary magnitude.
+\end{corollary}
+
+\begin{proof}
+Every block of $G$ is either a bridge or a bipartite $2$-connected block whose color classes are restrictions of $A$ and $B$, so $v_{\mathrm{bip}}\in\cI(G)$ by Theorem~\ref{thm:immune}(a), and Theorem~\ref{thm:immune}(c) applies.
+\end{proof}
+
+\section{Kirchhoff Circulation Rank, Factor-Criticality, and Exact Obstructions}
+\label{sec:rank}
+
+Theorem~\ref{thm:immune} characterizes when \emph{each individual observable} can be accelerated. We now turn to the much sharper global problem: when can a \emph{single} circulation $J\in\cZ_1(G)$ simultaneously suppress the worst-case asymptotic variance
+\[
+V^*(Q) \;:=\; \sup_{f\in L_0^2(\pi),\,\|f\|_\pi=1} \sigma^2(f,Q)
+\;=\; \lambda_{\max}\bigl(\Sigma(Q)\bigr)
+\]
+to $0$ along the ray $Q_\gamma=L+\gamma D_\pi^{-1}J$ as $|\gamma|\to\infty$?
+
+\begin{definition}[Kirchhoff circulation rank and single-circulation nullity]
+For any finite simple graph $G=(V,E)$ with $|V|=n$, define its \emph{Kirchhoff circulation rank} by
+\[
+\rho_{\mathrm{circ}}(G) \;:=\; \max_{J\in\cZ_1(G)} \rank(J).
+\]
+When $G$ is connected ($n\ge 1$), define its \emph{single-circulation nullity} by $\nu_{\mathrm{circ}}(G):=(n-1)-\rho_{\mathrm{circ}}(G)\ge 0$. Recall that a graph $G$ is \emph{factor-critical} (Gallai~\cite{Gallai1963}, Lov\'asz~\cite{Lovasz1972}) if $G-v$ has a perfect matching for every vertex $v\in V(G)$ (equivalently, $\nu(G-v)=(n-1)/2$ for all $v\in V$, where $\nu(H)$ denotes the maximum matching cardinality of $H$).
+\end{definition}
+
+\begin{theorem}[Factor-criticality equivalence for global variance collapse and Courant--Fischer floors]
+\label{thm:factor-critical}
+Let $(G,w,\pi)$ be a finite connected weighted graph with $|V|=n\ge 2$ and reversible generator $L$ having eigenvalues $0=\lambda_1(-L)<\lambda_2(-L)\le\dots\le\lambda_n(-L)$.
+\begin{enumerate}
+\item[(a)] \emph{Exact five-way equivalence.} The following five statements are equivalent:
+\begin{enumerate}
+\item[(i)] there exists a single circulation $J\in\cZ_1(G)$ such that $\lim_{|\gamma|\to\infty} V^*(L+\gamma D_\pi^{-1}J)=0$;
+\item[(ii)] there exists $J\in\cZ_1(G)$ with $\ker(J)=\operatorname{span}(\bOne)$;
+\item[(iii)] $\rho_{\mathrm{circ}}(G)=n-1$ (i.e., $\nu_{\mathrm{circ}}(G)=0$);
+\item[(iv)] $G$ is factor-critical;
+\item[(v)] $G$ admits an odd ear decomposition starting from $K_1$.
+\end{enumerate}
+Moreover, whenever (i)--(v) hold, a generic $J\in\cZ_1(G)$ achieves $V^*(L+\gamma D_\pi^{-1}J)=O(\gamma^{-2})$ as $|\gamma|\to\infty$.
+\item[(b)] \emph{Courant--Fischer universal variance floor.} Whenever $G$ is \emph{not} factor-critical (so $d:=\nu_{\mathrm{circ}}(G)\ge 1$), for \emph{every} single circulation $J\in\cZ_1(G)$ (of arbitrary magnitude),
+\begin{equation}
+\label{eq:cf-floor}
+V^*(L + D_\pi^{-1}J) \;\ge\; \frac{2}{\lambda_{n+1-d}(-L)} \;\ge\; \frac{2}{\lambda_{\max}(-L)} \;>\; 0.
+\end{equation}
+In particular, global single-circulation collapse is impossible on every graph of even order $n$ (Pfaffian parity obstruction: $\rank(J)$ is always even, so $d\ge 1$), every bipartite graph, every graph with a bridge, and every odd non-factor-critical graph.
+\item[(c)] \emph{Sharp separation on even complete graphs $K_{2k}$ ($k\ge 2$).} On $K_{2k}$ with unit off-diagonal transition rates $L_{ij}=1$ ($i\neq j$, conductances $w_{ij}=\frac{1}{2k}$, uniform $\pi_i=\frac{1}{2k}$), every \emph{individual} observable $f\in L_0^2(\pi)$ satisfies $\inf_{J\in\cZ_1(K_{2k})}\sigma^2(f,L+D_\pi^{-1}J)=0$, yet for \emph{every} single circulation $J\in\cZ_1(K_{2k})$, $V^*(L+D_\pi^{-1}J)=V^*(L)=\frac{1}{k}$ (zero worst-case reduction).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).}
+\emph{(i)$\Leftrightarrow$(ii)$\Leftrightarrow$(iii):} Since $\bOne\in\ker(J)$ for every $J\in\cZ_1(G)$, $\rank(J)=n-1\iff\ker(J)=\operatorname{span}(\bOne)$, which gives (ii)$\Leftrightarrow$(iii). If $\ker(J)=\operatorname{span}(\bOne)$, then $\Omega(J)$ is invertible on $\R^{n-1}$, so $\Omega(J)^\top S^{-1}\Omega(J)\succeq c_0 I$ for some $c_0>0$, whence $\Sigma(L+\gamma D_\pi^{-1}J)=2(S+\gamma^2\Omega^\top S^{-1}\Omega)^{-1}\preceq \frac{2}{c_0\gamma^2}I$ and $V^*(L+\gamma D_\pi^{-1}J)=O(\gamma^{-2})\to 0$. Conversely, if $\dim\ker(J)\ge 2$, Part~(b) below yields $V^*(L+\gamma D_\pi^{-1}J)\ge 2/\lambda_{\max}(-L)>0$ for all $\gamma\in\R$. Because $\det(\Omega(J))$ is a polynomial in the basis coordinates of $J\in\cZ_1(G)$, if it does not vanish identically it is non-zero on a Zariski-open dense subset of $\cZ_1(G)$.
+
+\emph{(iii)$\Rightarrow$(iv):} Let $J\in\cZ_1(G)$ have $\rank(J)=n-1$. Fix any vertex $v\in V(G)$ and let $J_{G-v}$ be the $(n-1)\times(n-1)$ principal submatrix obtained by deleting row $v$ and column $v$. Because $J\bOne=0$ and $\bOne^\top J=0$, row $v$ is minus the sum of the other $n-1$ rows and column $v$ is minus the sum of the other $n-1$ columns. Deleting row $v$ and column $v$ therefore leaves the rank unchanged:
+\begin{equation}
+\label{eq:row-del}
+\rank(J) \;=\; \rank(J_{G-v}) \qquad \forall\,v\in V(G).
+\end{equation}
+Since $J_{G-v}$ is a skew-symmetric matrix supported on $G-v$, Tutte's theorem~\cite{Tutte1947} yields $\rank(J_{G-v})\le 2\nu(G-v)$ (indeed, every non-zero term in the Pfaffian of a $2r\times 2r$ principal submatrix corresponds to a $r$-edge matching in $G-v$). Thus $n-1=\rank(J)\le 2\nu(G-v)\le n-1$, forcing $2\nu(G-v)=n-1$ for every $v\in V(G)$, i.e., $G$ is factor-critical.
+
+\emph{(iv)$\Leftrightarrow$(v):} This is Lov\'asz's classical ear-decomposition theorem~\cite{Lovasz1972}: a graph $G$ is factor-critical if and only if there exists a sequence of subgraphs $K_1=H_0\subset H_1\subset\dots\subset H_t=G$ where each $H_j$ is obtained from $H_{j-1}$ by adding an \emph{odd ear} $P_j$—a path of odd length $2m_j+1$ ($m_j\ge 0$) whose two endpoints $x_j,y_j$ lie in $V(H_{j-1})$ (with $x_j=y_j$ allowed when $m_j\ge 1$, forming a closed odd cycle attached at $x_j$) and whose $2m_j$ internal vertices are disjoint from $V(H_{j-1})$.
+
+\emph{(v)$\Rightarrow$(iii):} We prove by induction on $j=0,1,\dots,t$ that every $H_j$ in the odd ear decomposition is connected and admits $J_j\in\cZ_1(H_j)$ with $\rank(J_j)=|V(H_j)|-1$. For $j=0$, $H_0=K_1$ has $|V(H_0)|-1=0$ and $J_0=0$ works trivially. Assume the claim holds for $H_{j-1}$ with circulation $J_{j-1}\in\cZ_1(H_{j-1})$ of rank $|V(H_{j-1})|-1$, and let $H_j=H_{j-1}\cup P_j$ where $P_j=(x_j=u_0,u_1,\dots,u_{2m},u_{2m+1}=y_j)$ has $2m$ new internal vertices ($m\ge 0$).
+\begin{itemize}
+\item If $m=0$, then $P_j$ is a single chord edge $x_jy_j$ with no new vertices, so $J_j:=J_{j-1}\in\cZ_1(H_{j-1})\subseteq\cZ_1(H_j)$ already satisfies $\rank(J_j)=|V(H_{j-1})|-1=|V(H_j)|-1$.
+\item If $m\ge 1$, since $H_{j-1}$ is connected there exists a simple path $Q_j$ in $H_{j-1}$ from $y_j$ to $x_j$ (empty if $x_j=y_j$), so $C_j:=P_j\cup Q_j$ is a simple cycle in $H_j$. Let $J_{C_j}\in\cZ_1(H_j)$ be the unit circulation along $C_j$ oriented $u_0\to u_1\to\dots\to u_{2m+1}\to Q_j\to u_0$, and define $J(\eps):=J_{j-1}+\eps J_{C_j}\in\cZ_1(H_j)$ for $\eps>0$. Partitioning $V(H_j)=V(H_{j-1})\sqcup\{u_1,\dots,u_{2m}\}$ gives the block form
+\[
+J(\eps) \;=\; \begin{pmatrix} J_{j-1} + \eps (J_{C_j})_{HH} & \eps B \\ -\eps B^\top & \eps A_{P_{2m}} \end{pmatrix},
+\]
+where $A_{P_{2m}}\in\R^{2m\times 2m}$ is the skew-symmetric adjacency matrix of the directed path $u_1\to u_2\to\dots\to u_{2m}$ (entries $(A_{P_{2m}})_{r,r+1}=+1$, $(A_{P_{2m}})_{r+1,r}=-1$, $0$ elsewhere). Expanding $\det(A_{P_{2m}})$ along row $1$ gives $\det(A_{P_{2m}})=\det(A_{P_{2m-2}})=\dots=\det(A_{P_2})=1\neq 0$, so $\eps A_{P_{2m}}$ is invertible for every $\eps>0$. By Schur-complement rank additivity,
+\[
+\rank(J(\eps)) \;=\; \rank(\eps A_{P_{2m}}) + \rank\!\Bigl(J_{j-1} + \eps\bigl((J_{C_j})_{HH} + B A_{P_{2m}}^{-1} B^\top\bigr)\Bigr).
+\]
+Because $\rank(J_{j-1})=|V(H_{j-1})|-1$, some $(|V(H_{j-1})|-1)\times(|V(H_{j-1})|-1)$ minor of $J_{j-1}$ is non-zero; by continuity of the determinant, this minor remains non-zero for all sufficiently small $\eps>0$. Hence $\rank(J(\eps))\ge 2m + (|V(H_{j-1})|-1)=|V(H_j)|-1$. Since $J(\eps)\bOne_{H_j}=0$, $\rank(J(\eps))\le|V(H_j)|-1$, proving $\rank(J(\eps))=|V(H_j)|-1$.
+\end{itemize}
+At $j=t$, this yields $J_t\in\cZ_1(G)$ with $\rank(J_t)=n-1$.
+
+\emph{Proof of (b).} Let $J\in\cZ_1(G)$ be arbitrary. Then $\rank(\Omega(J))=\rank(J)\le\rho_{\mathrm{circ}}(G)$, so $W:=\ker(\Omega(J))\subseteq\R^{n-1}$ has dimension $\dim(W)\ge (n-1)-\rho_{\mathrm{circ}}(G)=d\ge 1$. Since $S\succ 0$, the subspace $E:=S W\subseteq\R^{n-1}$ also has $\dim(E)\ge d$. For every non-zero $\tilde{f}_0=Sy\in E$ ($y\in W$), $\Omega(J)y=0$ implies $(S+\Omega(J)^\top S^{-1}\Omega(J))y=Sy=\tilde{f}_0$, whence $(S+\Omega(J)^\top S^{-1}\Omega(J))^{-1}\tilde{f}_0=y=S^{-1}\tilde{f}_0$ and
+\[
+\frac{\tilde{f}_0^\top \Sigma(L+D_\pi^{-1}J)\tilde{f}_0}{\|\tilde{f}_0\|_2^2}
+\;=\; \frac{2\tilde{f}_0^\top S^{-1}\tilde{f}_0}{\|\tilde{f}_0\|_2^2}.
+\]
+Ordering the eigenvalues of $S^{-1}$ in non-decreasing order as $\mu_1\le\mu_2\le\dots\le\mu_{n-1}$ where $\mu_k=1/\lambda_{n+1-k}(-L)$, the Courant--Fischer min-max theorem over the subspace $E$ of dimension $\ge d$ gives
+\[
+V^*(L+D_\pi^{-1}J) \;\ge\; \max_{\tilde{f}_0\in E\setminus\{0\}} \frac{2\tilde{f}_0^\top S^{-1}\tilde{f}_0}{\|\tilde{f}_0\|_2^2}
+\;\ge\; 2\mu_d \;=\; \frac{2}{\lambda_{n+1-d}(-L)} \;\ge\; \frac{2}{\lambda_{\max}(-L)}.
+\]
+
+\emph{Proof of (c).} On $K_{2k}$ ($k\ge 2$) with unit off-diagonal rates $L_{ij}=1$ ($i\neq j$, conductances $w_{ij}=\frac{1}{2k}$, $\pi_i=\frac{1}{2k}$), we have $-L=2k I - \bOne\bOne^\top$, so every non-zero eigenvalue of $-L$ equals $2k$ and $V^*(L)=\frac{2}{2k}=\frac{1}{k}$. Since $2k$ is even, $\nu_{\mathrm{circ}}(K_{2k})\ge 1$, so~\eqref{eq:cf-floor} yields $V^*(L+D_\pi^{-1}J)\ge 2/\lambda_{\max}(-L)=\frac{1}{k}=V^*(L)$ for every $J\in\cZ_1(K_{2k})$ (and $V^*(L+D_\pi^{-1}J)\le V^*(L)$ by~\eqref{eq:schur-var}, giving exact equality). On the other hand, because $K_{2k}$ is complete, $\cZ_1(K_{2k})$ consists of \emph{all} skew-symmetric matrices on $\R^{2k}$ annihilating $\bOne$. Given any $f\in L_0^2(\pi)\setminus\{0\}$, choose a non-zero vector $u\in\bOne^\perp$ orthogonal to $f$ (which exists since $\dim\bOne^\perp=2k-1\ge 3$) and let $J_f\in\cZ_1(K_{2k})$ be any skew-symmetric matrix with $\ker(J_f)=\operatorname{span}(\bOne,u)$ (which exists since $\dim(\operatorname{span}(\bOne,u)^\perp)=2k-2$ is even). Then $\langle f,v\rangle_\pi=0$ for all $v\in\ker(J_f)$, so Theorem~\ref{thm:schur-shorted}(b) gives $\lim_{|\gamma|\to\infty}\sigma^2(f,L+\gamma D_\pi^{-1}J_f)=0$.
+\end{proof}
+
+We now analyze the Kirchhoff circulation rank $\rho_{\mathrm{circ}}(G)$ for general (non-factor-critical) graphs and establish how Kirchhoff's conservation law strictly separates $\rho_{\mathrm{circ}}(G)$ from Tutte's unconstrained skew-symmetric rank $2\nu(G)$.
+
+\begin{theorem}[Block--Tutte upper bound and Kirchhoff obstruction separations]
+\label{thm:rank-bounds}
+Let $G=(V,E)$ be any finite simple graph.
+\begin{enumerate}
+\item[(a)] \emph{Block--Tutte upper bound.}
+\begin{equation}
+\label{eq:block-tutte}
+\rho_{\mathrm{circ}}(G) \;\le\; \sum_{\substack{B\in\cB(G)\\|B|\ge 3}} 2\min_{v\in V(B)} \nu(B-v).
+\end{equation}
+Exhaustive verification shows that equality holds in~\eqref{eq:block-tutte} for all $1{,}252$ non-empty simple graphs with $|V|\le 7$.
+\item[(b)] \emph{Independent-set Kirchhoff obstruction.} Let $I\subsetneq V$ be any non-empty independent set containing no isolated vertices, let $S:=N_G(I)$, and let $c(I,S)$ denote the number of connected components of the bipartite edge-induced subgraph $G[I,S]$ consisting of all edges between $I$ and $S$. Then
+\begin{equation}
+\label{eq:indep-obstruction}
+\rho_{\mathrm{circ}}(G) \;\le\; 2\left\lfloor \frac{|V\setminus I| + |S| - c(I,S) - 1}{2} \right\rfloor.
+\end{equation}
+\item[(c)] \emph{Bipartite doubly-zero-sum cover obstruction.} If $G=(A\sqcup B,E)$ is bipartite and $X\subsetneq A$ is a non-empty subset such that $A\setminus X$ has no isolated vertices, let $Y':=N_G(A\setminus X)\subseteq B$ and let $c(A\setminus X,Y')$ be the number of connected components of $G[A\setminus X, Y']$. Then
+\begin{equation}
+\label{eq:bip-obstruction}
+\rho_{\mathrm{circ}}(G) \;\le\; 2\bigl(|X| - 1 + |Y'| - c(A\setminus X,Y')\bigr),
+\end{equation}
+and symmetrically with $A$ and $B$ interchanged.
+\item[(d)] \emph{Strict separation from the Block--Tutte bound.} Equality in~\eqref{eq:block-tutte} fails strictly for $2$-connected bipartite graphs starting at $n=10$ (the ring of two copies of $K_{2,3}$ joined by two parallel edges between their $2$-vertex parts, $\mathrm{ring}(2K_{2,3})$, which has $\rho_{\mathrm{circ}}=4<6=2\min_v\nu(G-v)$) and for $2$-connected \emph{non-bipartite} graphs starting at $n=12$ (the ring of three $C_4$ blocks linked at opposite corners by three edges, $\mathrm{ring}(3C_4^{\mathrm{opp}})$, which has $\rho_{\mathrm{circ}}=8<10=2\min_v\nu(G-v)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} Since every simple cycle of $G$ lies inside a single block $B\in\cB(G)$ with $|B|\ge 3$, we have $\cZ_1(G)=\bigoplus_{|B|\ge 3}\cZ_1(B)$. Writing $J=\sum_{|B|\ge 3} J_B$ ($J_B\in\cZ_1(B)$ extended by zeros) yields $\rank(J)\le\sum_{|B|\ge 3}\rank(J_B)$. On each block $B$,~\eqref{eq:row-del} and Tutte's theorem give $\rank(J_B)=\rank((J_B)_{B-v})\le 2\nu(B-v)$ for every $v\in V(B)$; taking the minimum over $v\in V(B)$ proves~\eqref{eq:block-tutte}.
+
+\emph{Proof of (b).} Fix $J\in\cZ_1(G)$. Because $I$ is an independent set, $J_{II}=0$ and every row $i\in I$ has support contained in $S=N_G(I)$. Partition $G[I,S]$ into its $c:=c(I,S)$ connected components $(I_1\sqcup S_1),\dots,(I_c\sqcup S_c)$. Since $I$ has no isolated vertices and $S=N_G(I)$, the sets $S_1,\dots,S_c$ partition $S$ into non-empty disjoint subsets. For each $r\in\{1,\dots,c\}$ and each $i\in I_r$, the condition $(J\bOne)_i=0$ reads $\sum_{s\in S_r} J_{is}=0$, so row $i$ lies in $\bOne_{S_r}^\perp\subset\R^{S_r}$ (dimension $|S_r|-1$). Hence
+\[
+\rank(J_{I,S}) \;\le\; \sum_{r=1}^c (|S_r|-1) \;=\; |S| - c(I,S).
+\]
+By skew-symmetry $J_{S,I}=-J_{I,S}^\top$, $\dim\ker(J_{S,I}) = |I| - \rank(J_{I,S}) \ge |I| - |S| + c(I,S)$. Every vector $w\in\ker(J_{S,I})$ extends by zeros on $V\setminus I$ to a vector $(0_{V\setminus I}, w)\in\ker(J)$ (since $J_{II}=0$ and $J_{V\setminus(I\cup S), I}=0$). Because $V\setminus I\neq\emptyset$, the all-ones vector $\bOne\in\ker(J)$ is linearly independent of $\{0_{V\setminus I}\}\times\ker(J_{S,I})$, whence
+\[
+\dim\ker(J) \;\ge\; |I| - |S| + c(I,S) + 1.
+\]
+Thus $\rank(J)=|V|-\dim\ker(J)\le |V\setminus I|+|S|-c(I,S)-1$, and because $\rank(J)$ is even,~\eqref{eq:indep-obstruction} follows.
+
+\emph{Proof of (c).} On a bipartite graph $G=(A\sqcup B,E)$, every $J\in\cZ_1(G)$ has block form $J=\bigl(\begin{smallmatrix}0 & F\\ -F^\top & 0\end{smallmatrix}\bigr)$ with $\rank(J)=2\rank(F)$, $F\bOne_B=0$, and $F^\top\bOne_A=0$. Partition the rows of $F$ into $X$ and $A\setminus X$. By the same component-wise row-sum bound as in Part~(b), $\rank(F_{A\setminus X,\cdot})=\rank(F_{A\setminus X,Y'})\le |Y'|-c(A\setminus X,Y')$. Moreover, $F^\top\bOne_A=0$ gives $\sum_{x\in X} r_x = -\sum_{a\in A\setminus X} r_a \in \operatorname{rowspan}(F_{A\setminus X,\cdot})$, where $r_i$ denotes row $i$ of $F$. Thus the $|X|$ rows of $F_{X,\cdot}$ contribute at most $|X|-1$ linearly independent rows beyond $\operatorname{rowspan}(F_{A\setminus X,\cdot})$, proving $\rank(F)\le (|X|-1) + |Y'|-c(A\setminus X,Y')$ and hence~\eqref{eq:bip-obstruction}.
+
+\emph{Proof of (d).}
+\begin{itemize}
+\item For $\mathrm{ring}(2K_{2,3})$ ($n=10$), label the two $K_{2,3}$ subgraphs on $\{0,1\}\times\{2,3,4\}$ and $\{5,6\}\times\{7,8,9\}$ with linking edges $\{0,5\}$ and $\{1,6\}$. This graph is $2$-connected and bipartite with $A=\{0,1,7,8,9\}$ and $B=\{5,6,2,3,4\}$. Deleting any vertex leaves a matching of size $3$, so $2\min_v\nu(G-v)=6$. However, applying~\eqref{eq:bip-obstruction} with $X=\{0,1\}$ gives $A\setminus X=\{7,8,9\}$, $Y'=\{5,6\}$, $c(A\setminus X,Y')=1$, hence $\rho_{\mathrm{circ}}\le 2(2-1+2-1)=4$ (attained by placing independent unit circulations on one $C_4$ inside each $K_{2,3}$).
+\item For $\mathrm{ring}(3C_4^{\mathrm{opp}})$ ($n=12$), take three $4$-cycles $(a_k,b_k,c_k,d_k)$ ($k=1,2,3$) linked by edges $\{c_1,a_2\}$, $\{c_2,a_3\}$, $\{c_3,a_1\}$. The cycle $(a_1,b_1,c_1,a_2,b_2,c_2,a_3,b_3,c_3,a_1)$ has length $9$ (odd), so the graph is $2$-connected and non-bipartite; deleting any vertex leaves a matching of size $5$, so $2\min_v\nu(G-v)=10$. Applying~\eqref{eq:indep-obstruction} to the independent set $I=\{b_1,d_1,b_2,d_2,b_3,d_3\}$ ($|I|=6$, $S=\{a_1,c_1,a_2,c_2,a_3,c_3\}$, $|S|=6$, $c(I,S)=3$) gives $\rho_{\mathrm{circ}}\le 2\lfloor(6+6-3-1)/2\rfloor=8$ (attained generically).
+\end{itemize}
+\end{proof}
+
+\section{Markov-Admissible Acceleration on Cycles: Exact Chebyshev Trace and Bottleneck Decoupling}
+\label{sec:cycles}
+
+Within the physical Markov-admissible polytope $\cM(L,\pi)=\{|J_{ij}|\le w_{ij}\}$, Kirchhoff's conservation law couples edge capacities globally across cycles. We analyze both the uniform cycle $C_n$ (which attains the holding-time floor of Theorem~\ref{thm:schur-shorted}(c)) and the bottleneck cycle $C_n(\delta)$, revealing a stark decoupling between spectral-gap acceleration and asymptotic-variance reduction.
+
+\begin{theorem}[Exact Chebyshev trace on $C_n$ and spectral-gap vs.\ variance decoupling]
+\label{thm:cycles}
+Consider the uniform continuous-time random walk on $C_n$ ($n\ge 3$) with $\pi_i=\frac{1}{n}$, conductances $w_{i,i+1}=\frac{1}{n}$ (so reversible rates are $L_{i,i\pm 1}=1$, exit rate $q=2$), and Markov-admissible vorticity $Q_\gamma=L+\gamma D_\pi^{-1}J_{\mathrm{cyc}}\in\cM(L,\pi)$ ($\gamma\in[-1,1]$, clockwise rate $1+\gamma$, counterclockwise rate $1-\gamma$).
+\begin{enumerate}
+\item[(a)] \emph{Zero spectral-gap gain with quadratic variance collapse.} For every $\gamma\in[-1,1]$, the spectral gap $\gamma_{\mathrm{spec}}(Q_\gamma):=\min_{\lambda\in\sigma(-Q_\gamma)\setminus\{0\}}\operatorname{Re}\lambda$ is identically constant:
+\[
+\gamma_{\mathrm{spec}}(Q_\gamma) \;=\; 2\bigl(1-\cos\tfrac{2\pi}{n}\bigr) \;=\; \gamma_{\mathrm{spec}}(L).
+\]
+In contrast, the worst-case asymptotic variance is
+\begin{equation}
+\label{eq:cycle-vstar}
+V^*(Q_\gamma) \;=\; \frac{1}{1+\gamma^2-(1-\gamma^2)\cos(2\pi/n)},
+\end{equation}
+which drops from $V^*(L)=\frac{1}{1-\cos(2\pi/n)}\sim\frac{n^2}{2\pi^2}$ at $\gamma=0$ down to the exact holding-time Loewner floor $V^*(Q_{\pm 1})=\frac{1}{2}$ at $|\gamma|=1$ (a speedup of $\frac{2}{1-\cos(2\pi/n)}\sim\frac{n^2}{\pi^2}$).
+\item[(b)] \emph{Exact Chebyshev closed form for the total asymptotic variance.} For every $n\ge 3$ and every $\gamma\in(0,1)$, setting $r:=\frac{1-\gamma}{1+\gamma}\in(0,1)$,
+\begin{equation}
+\label{eq:chebyshev-trace}
+\Tr_{L_0^2(\pi)}\bigl(\Sigma(Q_\gamma)\bigr)
+\;=\; \sum_{k=1}^{n-1}\frac{1}{1+\gamma^2-(1-\gamma^2)\cos(2\pi k/n)}
+\;=\; \frac{n}{2\gamma}\,\frac{1+r^n}{1-r^n} \;-\; \frac{1}{2\gamma^2},
+\end{equation}
+which interpolates smoothly between $\Tr_{L_0^2(\pi)}(\Sigma(L))=\frac{n^2-1}{6}$ as $\gamma\to 0^+$ and $\Tr_{L_0^2(\pi)}(\Sigma(Q_1))=\frac{n-1}{2}$ as $\gamma\to 1^-$ (an asymptotic reduction factor of $\frac{n+1}{3}$).
+\item[(c)] \emph{Kirchhoff bottleneck choking on $C_n(\delta)$.} If a single edge $\{0,n-1\}$ of $C_n$ has reduced rate $\delta\in(0,1]$ while the remaining $n-1$ edges have rate $1$, then Kirchhoff's law $J\bOne=0$ forces $|J_{ij}|\le\delta/n$ on \emph{every} edge simultaneously. Consequently, $\max_{Q\in\cM(L,\pi)}(V^*(L)-V^*(Q))=O(\delta^2)$ as $\delta\to 0^+$, whereas breaking translational symmetry causes $[L,D_\pi^{-1}J]\neq 0$ and produces strictly positive spectral-gap enhancement $\gamma_{\mathrm{spec}}(Q_\delta)>\gamma_{\mathrm{spec}}(L)$ for intermediate $\delta\in(0,1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} The operators $-L$ and $D_\pi^{-1}J_{\mathrm{cyc}}$ are circulant matrices simultaneously diagonalized by the discrete Fourier modes $e_k(j)=e^{2\pi i jk/n}$ ($k=0,1,\dots,n-1$), with eigenvalues $\mu_k(\gamma)=2(1-\cos\theta_k)+2i\gamma\sin\theta_k$ ($\theta_k=2\pi k/n$). Hence $\operatorname{Re}\mu_k(\gamma)=2(1-\cos\theta_k)$ is independent of $\gamma$, giving $\gamma_{\mathrm{spec}}(Q_\gamma)=2(1-\cos\frac{2\pi}{n})$. For $k\ge 1$, the eigenvalue of $\Sigma(Q_\gamma)=2\Sym((-Q_\gamma)^{-1})$ is
+\[
+2\operatorname{Re}\frac{1}{\mu_k(\gamma)}
+\;=\; \frac{4(1-\cos\theta_k)}{4(1-\cos\theta_k)^2 + 4\gamma^2\sin^2\theta_k}
+\;=\; \frac{1}{(1-\cos\theta_k)+\gamma^2(1+\cos\theta_k)}
+\;=\; \frac{1}{1+\gamma^2-(1-\gamma^2)\cos\theta_k},
+\]
+whose maximum over $k=1,\dots,n-1$ is attained at $k=1$ (since $1-\gamma^2\ge 0$), yielding~\eqref{eq:cycle-vstar}.
+
+\emph{Proof of (b).} Fix $\gamma\in(0,1)$ and $r=\frac{1-\gamma}{1+\gamma}\in(0,1)$. Observe that for every $\theta\in\R$,
+\[
+|e^{i\theta}-r|^2 \;=\; 1+r^2-2r\cos\theta \;=\; \frac{2}{(1+\gamma)^2}\Bigl(1+\gamma^2-(1-\gamma^2)\cos\theta\Bigr),
+\]
+while $1-r^2=\frac{4\gamma}{(1+\gamma)^2}$. Therefore,
+\[
+\frac{1}{1+\gamma^2-(1-\gamma^2)\cos\theta}
+\;=\; \frac{1}{2\gamma}\,\frac{1-r^2}{|e^{i\theta}-r|^2}
+\;=\; \frac{1}{2\gamma}\operatorname{Re}\!\left(\frac{e^{i\theta}+r}{e^{i\theta}-r}\right).
+\]
+Logarithmic differentiation of $z^n-1=\prod_{k=0}^{n-1}(z-e^{2\pi i k/n})$ at $z=r\in(0,1)$ gives $\sum_{k=0}^{n-1}\frac{r}{r-e^{2\pi i k/n}}=\frac{nr^n}{r^n-1}$, whence
+\[
+\sum_{k=0}^{n-1}\frac{e^{2\pi i k/n}+r}{e^{2\pi i k/n}-r}
+\;=\; \sum_{k=0}^{n-1}\left(1 - \frac{2r}{r-e^{2\pi i k/n}}\right)
+\;=\; n - \frac{2nr^n}{r^n-1}
+\;=\; n\,\frac{1+r^n}{1-r^n}.
+\]
+Multiplying by $\frac{1}{2\gamma}$ and subtracting the $k=0$ summand $\frac{1}{1+\gamma^2-(1-\gamma^2)}=\frac{1}{2\gamma^2}$ yields~\eqref{eq:chebyshev-trace}. Taking $\gamma\to 1^-$ ($r\to 0^+$) gives $\frac{n-1}{2}$; expanding $r=e^{-2\gamma-\frac{2}{3}\gamma^3+O(\gamma^5)}$ as $\gamma\to 0^+$ recovers $\frac{n^2-1}{6}$.
+
+\emph{Proof of (c).} On $C_n(\delta)$, $\dim\cZ_1(C_n)=1$, so every $J\in\cZ_1(C_n)$ assigns the same flux $\gamma/n$ to every directed edge, and $|J_{0,n-1}|\le w_{0,n-1}=\delta/n$ forces $|\gamma|\le\delta$. By Theorem~\ref{thm:schur-shorted}(a), $\Sigma(Q_\gamma)=2(S+\gamma^2\Omega_0^\top S^{-1}\Omega_0)^{-1}$ depends smoothly on $\gamma^2\le\delta^2$ (since $S=S(\delta)$ has uniformly positive Fiedler eigenvalue $\lambda_2(S(\delta))\ge \lambda_2(S_{\mathrm{path}})>0$ bounded away from $0$ as $\delta\to 0^+$ because the path $P_n$ remains connected), so $V^*(L)-V^*(Q_\gamma)=O(\delta^2)$.
+\end{proof}
+
+\section{High-Precision Numerical and Exhaustive Verification}
+\label{sec:numerics}
+
+All five theorems have been verified via our reproducible Python suite (\texttt{scripts/verify\_kirchhoff\_vorticity.py}, \texttt{tests/test\_kirchhoff\_vorticity.py}):
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:schur-shorted}:} Across $25$ random connected weighted graphs ($n\in[5,10]$) with random Dirichlet stationary measures $\pi$ and random Markov-admissible vorticities $J\in\cM(L,\pi)$, the Schur-complement formula~\eqref{eq:schur-var} and holding-time decomposition~\eqref{eq:holding-decomp} match direct Poisson solutions to maximum relative error $2.78\times 10^{-15}$ and $2.95\times 10^{-15}$, respectively, and the shorted limit~\eqref{eq:shorted-limit} matches $\gamma=10^4$ to $1.05\times 10^{-8}$.
+\item \textbf{Theorems~\ref{thm:immune}, \ref{thm:factor-critical}, and~\ref{thm:rank-bounds}(a):} Exhaustive testing over all $1{,}252$ non-empty non-isomorphic graphs in the NetworkX Graph Atlas ($1\le n\le 7$, including $994$ connected graphs on $3\le n\le 7$ vertices, of which $431$ are factor-critical) plus $213$ connected Erd\H{o}s--R\'enyi graphs ($5\le n\le 13$, $75$ factor-critical) yields \textbf{zero mismatches} for $\dim\cI(G)=c(G)+b_{\mathrm{bridge}}(G)+b_{\mathrm{bip}}(G)$, \textbf{zero mismatches} for the factor-criticality equivalence $\rho_{\mathrm{circ}}(G)=n-1\iff G\text{ factor-critical}$, and \textbf{zero mismatches} for exactness of the Block--Tutte bound~\eqref{eq:block-tutte} across all $n\le 7$.
+\item \textbf{Theorem~\ref{thm:cycles}:} The Chebyshev trace formula~\eqref{eq:chebyshev-trace} matches direct summation across $n\in\{6,10,20,50\}$ and $\gamma\in\{0.1,0.5,0.9,1.0\}$ in $50$-digit \texttt{mpmath} arithmetic to maximum absolute error $4.11\times 10^{-48}$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_collapse_and_ranks.pdf}
+\caption{(a)~Normalized worst-case asymptotic variance $V^*(L+\gamma D_\pi^{-1}J)/V^*(L)$ along a generic circulation $J\in\cZ_1(G)$ (normalized to $\|\Omega\|_2=1$): factor-critical graphs ($C_5,K_5$) collapse as $O(\gamma^{-2})$, whereas non-factor-critical graphs ($K_4$, odd non-FC $K_{2,5}+e$, bipartite $Q_3$, Petersen) saturate at strictly positive floors governed by Theorem~\ref{thm:factor-critical}(b). (b)~Hierarchy comparing unconstrained Tutte rank $2\nu(G)$, the Block--Tutte bound~\eqref{eq:block-tutte}, and exact Kirchhoff circulation rank $\rho_{\mathrm{circ}}(G)$, highlighting the strict separations at $n=10,12,14$ (Theorem~\ref{thm:rank-bounds}(d)).}
+\label{fig:collapse}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_cycles_bottleneck.pdf}
+\caption{(a)~Exact Chebyshev trace collapse~\eqref{eq:chebyshev-trace} on uniform cycles $C_n$ across $\gamma\in(0,1]$, approaching the holding-time floor $3/(n+1)$ with zero spectral-gap gain. (b)~Spectral-gap vs.\ variance decoupling on the bottleneck cycle $C_{10}(\delta)$ (Theorem~\ref{thm:cycles}(c)): maximal Markov-admissible vorticity $|\gamma|=\delta$ boosts the spectral gap by up to $+66\%$ near $\delta\approx 0.11$ while variance speedup grows monotonically from $1$ to $10.47\times$ as $\delta\to 1$.}
+\label{fig:cycles}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Exact invariants and large-vorticity ($\gamma=10^4$) worst-case asymptotic variance $V^*$ across canonical graph topologies (unit conductances $w_{ij}=1$, uniform $\pi_i=1/n$, reversible generator $L=n(W-D_w)$). Columns report factor-criticality (FC), $\dim\cI(G)$, exact Kirchhoff rank $\rho_{\mathrm{circ}}(G)$, Block--Tutte bound~\eqref{eq:block-tutte}, single-circulation nullity $\nu_{\mathrm{circ}}$, reversible $V^*(L)$, Courant--Fischer floor~\eqref{eq:cf-floor}, and generic large-$\gamma$ $V^*$.}
+\label{tab:benchmarks}
+\small
+\begin{tabular}{@{}lccrccrrrr@{}}
+\toprule
+Graph $G$ & $n$ & FC & $\dim\cI$ & $\rho_{\mathrm{circ}}$ & BT UB & $\nu_{\mathrm{circ}}$ & $V^*(L)$ & CF Floor & $V^*(\gamma=10^4)$ \\
+\midrule
+$C_5$                 &  5 & Yes & 1 & 4 &  4 & 0 & 0.289443 & 0.000000 & $5.72\times 10^{-8}$ \\
+$K_5$                 &  5 & Yes & 1 & 4 &  4 & 0 & 0.080000 & 0.000000 & $2.72\times 10^{-7}$ \\
+$C_6$                 &  6 & No  & 2 & 4 &  4 & 1 & 0.333333 & 0.083333 & 0.083333 \\
+$K_4$                 &  4 & No  & 1 & 2 &  2 & 1 & 0.125000 & 0.125000 & 0.125000 \\
+$K_{2,3}$             &  5 & No  & 2 & 2 &  2 & 2 & 0.200000 & 0.133333 & 0.200000 \\
+$K_{2,5}+e$           &  7 & No  & 1 & 2 &  2 & 4 & 0.142857 & 0.142857 & 0.142857 \\
+$Q_3$                 &  8 & No  & 2 & 6 &  6 & 1 & 0.125000 & 0.041667 & 0.041667 \\
+Petersen              & 10 & No  & 1 & 8 &  8 & 1 & 0.100000 & 0.040000 & 0.078666 \\
+$K_4\text{-}K_4\text{-}K_4$ & 10 & No & 1 & 6 & 6 & 3 & 0.373205 & 0.050000 & 0.257787 \\
+$\mathrm{ring}(2K_{2,3})$    & 10 & No & 2 & 4 & 6 & 5 & 0.318614 & 0.100000 & 0.310238 \\
+$\mathrm{ring}(3C_4^{\mathrm{opp}})$ & 12 & No & 1 & 8 & 10 & 3 & 0.343032 & 0.041667 & 0.083333 \\
+$3C_4^{\mathrm{opp}}+2$      & 14 & No & 2 & 8 & 10 & 5 & 0.325825 & 0.047619 & 0.224221 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Spectral-gap vs.\ asymptotic-variance decoupling on the bottleneck cycle $C_{10}(\delta)$ under maximal Markov-admissible vorticity $|\gamma|=\delta$ (rate $1$ on $9$ edges, rate $\delta$ on edge $\{0,9\}$).}
+\label{tab:bottleneck}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\delta$ & $V^*(L)$ & $V^*(Q_\delta)$ & Speedup $V^*(L)/V^*(Q_\delta)$ & $\gamma_{\mathrm{spec}}(L)$ & $\gamma_{\mathrm{spec}}(Q_\delta)$ & Gap gain \\
+\midrule
+0.01 & 18.939000 & 18.882866 &  1.002973 & 0.105602 & 0.106023 & $+0.399\%$ \\
+0.05 & 14.846865 & 14.013378 &  1.059478 & 0.134709 & 0.147239 & $+9.302\%$ \\
+0.10 & 11.955287 &  9.997396 &  1.195840 & 0.167290 & 0.271946 & $+62.559\%$ \\
+0.25 &  8.233516 &  4.374473 &  1.882173 & 0.242910 & 0.319848 & $+31.674\%$ \\
+0.50 &  6.299353 &  1.659680 &  3.795522 & 0.317493 & 0.353573 & $+11.364\%$ \\
+0.75 &  5.589060 &  0.839760 &  6.655547 & 0.357842 & 0.370757 & $+3.609\%$ \\
+1.00 &  5.236068 &  0.500000 & 10.472136 & 0.381966 & 0.381966 & $+0.000\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open Questions}
+\label{sec:open}
+
+Two natural algebraic-combinatorial questions emerge from our results:
+\begin{enumerate}
+\item \emph{Exact min-max formula for $\rho_{\mathrm{circ}}(G)$:} Theorem~\ref{thm:factor-critical} characterizes exactly when $\rho_{\mathrm{circ}}(G)=n-1$, and Theorem~\ref{thm:rank-bounds} shows that the Block--Tutte bound is tight for $n\le 7$ but strictly loose at $n\ge 10$. Is there a polynomial-time combinatorial min-max formula (generalizing Tutte--Berge and Edmonds--Lov\'asz matroid parity) determining $\rho_{\mathrm{circ}}(G)$ for every finite graph $G$?
+\item \emph{Per-observable attainability of the universal immune floor:} Theorem~\ref{thm:immune}(c) proves $\sigma^2(f,L+D_\pi^{-1}J)\ge 2\|P_{\cI(G)}^{\cE}(-L)^{-1}f\|_{\cE}^2$ for all $f$ and $J$, with exact per-observable attainability proved on factor-critical graphs and even complete graphs $K_{2k}$ (and verified numerically on all tested graphs including $\mathrm{ring}(2K_{2,3})$ and $\mathrm{ring}(3C_4^{\mathrm{opp}})$). Does $\bigcup_{J\in\cZ_1(G)}\im(J)=\cI(G)^\perp$ hold for every finite graph $G$?
+\end{enumerate}
+
+\begin{thebibliography}{12}
+
+\bibitem{Bierkens2016}
+J.~Bierkens,
+\emph{Non-reversible Metropolis--Hastings},
+Stat.\ Comput.\ \textbf{26} (2016), 1213--1228.
+
+\bibitem{Diestel2017}
+R.~Diestel,
+\emph{Graph Theory}, 5th ed.,
+Graduate Texts in Mathematics, vol.~173, Springer, Berlin, 2017.
+
+\bibitem{FrankeHwangPaiSheu2010}
+B.~Franke, C.-R.~Hwang, H.-M.~Pai, and S.-J.~Sheu,
+\emph{The behavior of the spectral gap under growing drift},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{362} (2010), 1325--1350.
+
+\bibitem{Gallai1963}
+T.~Gallai,
+\emph{Neuer Beweis eines Tutte'schen Satzes},
+Magyar Tud.\ Akad.\ Mat.\ Kutat\'o Int.\ K\"ozl.\ \textbf{8} (1963), 135--139.
+
+\bibitem{Gordin1969}
+M.~I.~Gordin,
+\emph{The central limit theorem for stationary processes},
+Dokl.\ Akad.\ Nauk SSSR \textbf{188} (1969), 739--741.
+
+\bibitem{HwangHwangMaSheu1993}
+C.-R.~Hwang, S.-Y.~Hwang-Ma, and S.-J.~Sheu,
+\emph{Accelerating Gaussian diffusions},
+Ann.\ Appl.\ Probab.\ \textbf{3} (1993), 897--913.
+
+\bibitem{HwangHwangMaSheu2005}
+C.-R.~Hwang, S.-Y.~Hwang-Ma, and S.-J.~Sheu,
+\emph{Accelerating diffusions},
+Ann.\ Appl.\ Probab.\ \textbf{15} (2005), 1433--1444.
+
+\bibitem{HwangNormandWu2015}
+C.-R.~Hwang, R.~Normand, and S.-J.~Wu,
+\emph{Variance reduction for diffusions},
+Stochastic Process.\ Appl.\ \textbf{125} (2015), 3522--3540.
+
+\bibitem{KaiserJackZimmer2017}
+M.~Kaiser, R.~L.~Jack, and J.~Zimmer,
+\emph{Acceleration of convergence to equilibrium in Markov chains by breaking detailed balance},
+J.\ Stat.\ Phys.\ \textbf{168} (2017), 619--642.
+
+\bibitem{KipnisVaradhan1986}
+C.~Kipnis and S.~R.~S.~Varadhan,
+\emph{Central limit theorem for additive functionals of reversible Markov processes and applications to simple exclusions},
+Comm.\ Math.\ Phys.\ \textbf{104} (1986), 1--19.
+
+\bibitem{Lovasz1972}
+L.~Lov\'asz,
+\emph{A note on factor-critical graphs},
+Studia Sci.\ Math.\ Hungar.\ \textbf{7} (1972), 279--280.
+
+\bibitem{ReyBelletSpiliopoulos2015}
+L.~Rey-Bellet and K.~Spiliopoulos,
+\emph{Irreversible Langevin samplers and variance reduction: a large deviations approach},
+Nonlinearity \textbf{28} (2015), 2081--2103.
+
+\bibitem{SunGomezSchmidhuber2010}
+Y.~Sun, F.~Gomez, and J.~Schmidhuber,
+\emph{Improving the asymptotic performance of Markov chain Monte-Carlo by inserting vortices},
+Adv.\ Neural Inf.\ Process.\ Syst.\ \textbf{23} (2010), 2235--2243.
+
+\bibitem{Tutte1947}
+W.~T.~Tutte,
+\emph{The factorization of linear graphs},
+J.\ London Math.\ Soc.\ \textbf{22} (1947), 107--111.
+
+\end{thebibliography}
+
+\end{document}
