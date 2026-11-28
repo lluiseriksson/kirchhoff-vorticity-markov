@@ -31,7 +31,20 @@
         "nu_circ": 0,
         "V_rev": 0.289443,
         "cf_floor": 0.0,
-        "V_large_gamma": 5.722878e-08
+        "V_large_gamma": 9.472055e-07
+      },
+      {
+        "graph": "K_5",
+        "n": 5,
+        "bipartite": false,
+        "factor_critical": true,
+        "dim_I": 1,
+        "rho_circ": 4,
+        "block_tutte_ub": 4,
+        "nu_circ": 0,
+        "V_rev": 0.08,
+        "cf_floor": 0.0,
+        "V_large_gamma": 4.453197e-05
       },
       {
         "graph": "C_6",
@@ -58,19 +71,6 @@
         "V_rev": 0.125,
         "cf_floor": 0.125,
         "V_large_gamma": 0.125
-      },
-      {
-        "graph": "K_5",
-        "n": 5,
-        "bipartite": false,
-        "factor_critical": true,
-        "dim_I": 1,
-        "rho_circ": 4,
-        "block_tutte_ub": 4,
-        "nu_circ": 0,
-        "V_rev": 0.08,
-        "cf_floor": 0.0,
-        "V_large_gamma": 2.72384e-07
       },
       {
         "graph": "K_{2,3}",
@@ -112,6 +112,32 @@
         "V_large_gamma": 0.04166667
       },
       {
+        "graph": "G_8",
+        "n": 8,
+        "bipartite": true,
+        "factor_critical": false,
+        "dim_I": 2,
+        "rho_circ": 4,
+        "block_tutte_ub": 6,
+        "nu_circ": 3,
+        "V_rev": 0.213388,
+        "cf_floor": 0.0625,
+        "V_large_gamma": 0.1586075
+      },
+      {
+        "graph": "G_8'",
+        "n": 8,
+        "bipartite": false,
+        "factor_critical": false,
+        "dim_I": 1,
+        "rho_circ": 4,
+        "block_tutte_ub": 6,
+        "nu_circ": 3,
+        "V_rev": 0.213388,
+        "cf_floor": 0.0625,
+        "V_large_gamma": 0.1660315
+      },
+      {
         "graph": "Petersen",
         "n": 10,
         "bipartite": false,
@@ -122,7 +148,7 @@
         "nu_circ": 1,
         "V_rev": 0.1,
         "cf_floor": 0.04,
-        "V_large_gamma": 0.07866592
+        "V_large_gamma": 0.04856938
       },
       {
         "graph": "K_4-K_4-K_4",
@@ -135,7 +161,7 @@
         "nu_circ": 3,
         "V_rev": 0.373205,
         "cf_floor": 0.05,
-        "V_large_gamma": 0.2577872
+        "V_large_gamma": 0.08818258
       },
       {
         "graph": "ring_2xK_{2,3}",
@@ -148,7 +174,7 @@
         "nu_circ": 5,
         "V_rev": 0.318614,
         "cf_floor": 0.1,
-        "V_large_gamma": 0.3102375
+        "V_large_gamma": 0.1117022
       },
       {
         "graph": "ring_3xC_4^opp",
@@ -161,7 +187,7 @@
         "nu_circ": 3,
         "V_rev": 0.343032,
         "cf_floor": 0.041667,
-        "V_large_gamma": 0.08333337
+        "V_large_gamma": 0.08334066
       },
       {
         "graph": "3xC_4^opp+2hubs",
@@ -174,7 +200,7 @@
         "nu_circ": 5,
         "V_rev": 0.325825,
         "cf_floor": 0.047619,
-        "V_large_gamma": 0.2242207
+        "V_large_gamma": 0.1073728
       }
     ]
   },

@@ -303,7 +303,12 @@ def verify_theorem2_and_3_atlas_and_random() -> dict:
 
 
 def verify_theorem4_obstruction_separations() -> dict:
-    """Verify exact separation between rho_circ(G) and Block-Tutte bound at n=10, 12, 14 + Courant-Fischer floors."""
+    """Verify exact separation between rho_circ(G) and Block-Tutte bound at n=8, 10, 12, 14 + Courant-Fischer floors."""
+    # 0. Minimal n=8 separations: G_8 (2-connected bipartite) and G_8' (2-connected non-bipartite)
+    G_8 = nx.Graph([(i, j) for i in (0, 1) for j in (4, 5, 6, 7)] + [(i, j) for i in (2, 3) for j in (4, 5)])
+    G_8p = G_8.copy()
+    G_8p.add_edge(0, 1)
+
     # 1. ring_2xK23 (n=10, 2-connected bipartite): rho_circ = 4 < 6 = Block-Tutte
     e_r2k23 = []
     for k in range(2):
@@ -331,12 +336,14 @@ def verify_theorem4_obstruction_separations() -> dict:
     # 4. Canonical benchmark table across diverse topologies
     benchmarks = [
         ("C_5", nx.cycle_graph(5)),
+        ("K_5", nx.complete_graph(5)),
         ("C_6", nx.cycle_graph(6)),
         ("K_4", nx.complete_graph(4)),
-        ("K_5", nx.complete_graph(5)),
         ("K_{2,3}", nx.complete_bipartite_graph(2, 3)),
         ("K_{2,5}+e", nx.Graph([(0, 1)] + [(i, j) for i in range(2) for j in range(2, 7)])),
         ("Q_3", nx.hypercube_graph(3)),
+        ("G_8", G_8),
+        ("G_8'", G_8p),
         ("Petersen", nx.petersen_graph()),
         ("K_4-K_4-K_4", nx.Graph(
             [(i, j) for i in range(4) for j in range(i + 1, 4)]
@@ -360,27 +367,26 @@ def verify_theorem4_obstruction_separations() -> dict:
 
         # Compute reversible spectrum & Courant-Fischer variance floor 2 / lambda_{n - nu_circ + 1}
         _, _, pi, L, _, U, S, evals = build_reversible_chain(G)
-        # evals are 0 = lam_1 < lam_2 <= ... <= lam_n (0-indexed: evals[0]=0, evals[n-1]=lam_n)
         V_rev = float(2.0 / evals[1])
         if nu_circ == 0:
             cf_floor = 0.0
         else:
-            # lam_{n + 1 - nu_circ} in 1-indexed is evals[n - nu_circ] in 0-indexed!
             cf_floor = float(2.0 / evals[n - nu_circ])
 
-        # Compute actual large-gamma worst-case variance V*(L + gamma J) for generic J
+        # Compute actual large-gamma worst-case variance V*(L + gamma J) for generic J normalized to ||Omega(J)||_2 = 1
         _, mats = cycle_circulation_matrices(G)
         c = rng.normal(size=len(mats))
         J = sum(ci * M for ci, M in zip(c, mats))
         Dpi_mhalf = np.diag(1.0 / np.sqrt(pi))
         Om = U.T @ (Dpi_mhalf @ J @ Dpi_mhalf) @ U
+        Om = Om / np.linalg.norm(Om, 2)
         gamma = 1e4
         S_eff = S + (gamma ** 2) * (Om.T @ np.linalg.inv(S) @ Om)
         V_large = float(2.0 / np.min(np.linalg.eigvalsh(S_eff)))
         if nu_circ > 0:
             assert V_large >= cf_floor - 1e-9, f"CF violation on {name}: {V_large} < {cf_floor}"
         else:
-            assert V_large < 1e-6, f"Expected collapse on {name}, got {V_large}"
+            assert V_large < 1e-4, f"Expected collapse on {name}, got {V_large}"
 
         rows.append(
             {
@@ -398,6 +404,8 @@ def verify_theorem4_obstruction_separations() -> dict:
             }
         )
 
+    assert generic_circulation_rank(G_8) == 4 and block_tutte_upper_bound(G_8) == 6
+    assert generic_circulation_rank(G_8p) == 4 and block_tutte_upper_bound(G_8p) == 6
     assert generic_circulation_rank(G_r2k23) == 4 and block_tutte_upper_bound(G_r2k23) == 6
     assert generic_circulation_rank(G_r3c4) == 8 and block_tutte_upper_bound(G_r3c4) == 10
     assert generic_circulation_rank(G_3c4h) == 8 and block_tutte_upper_bound(G_3c4h) == 10

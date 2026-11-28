@@ -77,10 +77,10 @@ def make_fig1_collapse_vs_floors() -> None:
     ax1.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=7.6)
 
     # Panel (b): Comparison of Tutte 2*nu(G), Block-Tutte UB, and exact rho_circ(G) across canonical obstructions
-    names = [r"$K_5$", r"$K_4$", r"$K_{2,5}+e$", r"$K_4^{\wedge 3}$", r"$\mathrm{ring}(2K_{2,3})$", r"$\mathrm{ring}(3C_4^{\mathrm{opp}})$", r"$3C_4^{\mathrm{opp}}+2$"]
-    tutte_vals = [4, 4, 4, 8, 8, 12, 12]
-    bt_vals = [4, 2, 2, 6, 6, 10, 10]
-    rc_vals = [4, 2, 2, 6, 4, 8, 8]
+    names = [r"$K_5$", r"$K_4$", r"$G_8$", r"$G_8'$", r"$K_4\mathrm{-}K_4\mathrm{-}K_4$", r"$\mathrm{ring}(2K_{2,3})$", r"$\mathrm{ring}(3C_4^{\mathrm{opp}})$", r"$3C_4^{\mathrm{opp}}+2$"]
+    tutte_vals = [4, 4, 8, 8, 8, 8, 12, 12]
+    bt_vals = [4, 2, 6, 6, 6, 6, 10, 10]
+    rc_vals = [4, 2, 4, 4, 6, 4, 8, 8]
 
     x = np.arange(len(names))
     w = 0.25

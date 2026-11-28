@@ -30,6 +30,10 @@ def test_theorems2_and_3_atlas_and_random():
 def test_theorem4_obstruction_separations_and_cf_floors():
     res = vk.verify_theorem4_obstruction_separations()
     by_name = {r["graph"]: r for r in res["benchmarks"]}
+    assert by_name["G_8"]["rho_circ"] == 4
+    assert by_name["G_8"]["block_tutte_ub"] == 6
+    assert by_name["G_8'"]["rho_circ"] == 4
+    assert by_name["G_8'"]["block_tutte_ub"] == 6
     assert by_name["ring_2xK_{2,3}"]["rho_circ"] == 4
     assert by_name["ring_2xK_{2,3}"]["block_tutte_ub"] == 6
     assert by_name["ring_3xC_4^opp"]["rho_circ"] == 8
